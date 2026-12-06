@@ -17,6 +17,7 @@ spec:
     metadata:
       labels:
         app: postgres
+        sidecar.istio.io/inject: "false"
     spec:
       containers:
       - name: postgres

@@ -249,75 +249,104 @@ helm upgrade cinemaabyss ./src/kubernetes/helm -n cinemaabyss --reuse-values --s
 Фактические результаты сохранены в [отчёте проверки](docs/task4/README.md), включая [историю релиза](docs/task4/history.json), [HTTPS-ответ](docs/task4/movies-response.txt), [результат обновления](docs/task4/upgrade-results.json) и [вывод Postman](docs/task4/postman-output.txt).
 
 
-# Задание 5
-Компания планирует активно развиваться и для повышения надежности, безопасности, реализации сетевых паттернов типа Circuit Breaker и канареечного деплоя вам как архитектору необходимо развернуть istio и настроить circuit breaker для monolith и movies сервисов.
+# Задание 5. Istio и Circuit Breaker
 
-```bash
+Istio **1.30.9** развёрнут через Helm в учебном кластере `cinemaabyss` с Kubernetes **1.34.3**. Установлены `istio-base`, `istiod` и `istio-ingressgateway`. Версия закреплена и совместима с версией Kubernetes стенда.
+
+Конфигурация:
+
+- [DestinationRule и VirtualService для monolith и movies](src/kubernetes/circuit-breaker-config.yaml).
+- [Параметры istiod](src/kubernetes/istio/istiod-values.yaml) и [внутреннего gateway](src/kubernetes/istio/gateway-values.yaml).
+- [Fortio с Envoy](src/kubernetes/istio/fortio.yaml), версия Fortio `1.69.4`.
+- [Автоматическая проверка](tests/integration/check_circuit_breaker.py) и [сохранённый отчёт](docs/task5/README.md).
+
+## Подключение сервисов
+
+В Helm-чарт добавлен параметр `istio.enabled`, по умолчанию `false`. При включении `monolith`, `movies-service`, `proxy-service`, `events-service` и тестовый Pod получают Envoy. Используются native sidecars: Envoy запускается **перед** initContainer `wait-for-database`, а после завершения Helm test корректно останавливается. Нужен Kubernetes ≥ 1.29 с включёнными native sidecars; на стенде используется 1.34.3. PostgreSQL, Kafka и ZooKeeper явно исключены из инъекции.
+
+Входящий HTTPS-запрос проходит по прежнему пути: `nginx Ingress → proxy-service → movies-service/monolith`. Circuit Breaker работает на исходящем Envoy вызывающей стороны, включая Proxy и Fortio. Istio ingress gateway установлен как `ClusterIP`, но в этот маршрут пока не включён. Между сервисами с Envoy действует автоматический mTLS; режим STRICT для всего namespace не включался, поскольку nginx находится вне mesh.
+
+## Настройка Circuit Breaker
+
+Для обоих сервисов заданы одинаковые учебные пороги:
+
+| Параметр | Значение | Назначение |
+| --- | --- | --- |
+| `tcp.maxConnections` | 1 | Ограничивает число исходящих TCP-соединений |
+| `http.http1MaxPendingRequests` | 1 | Ограничивает очередь запросов, ожидающих соединение |
+| `http.http2MaxRequests` | 1 | Ограничивает активные запросы; действует и для HTTP/1.1 |
+| `http.maxRequestsPerConnection` | 1 | Закрывает upstream-соединение после запроса, облегчая демонстрацию переполнения |
+| `VirtualService.retries.attempts` | 0 | Отключает повторы HTTP-запросов, чтобы они не скрывали отказы |
+| `VirtualService.timeout` | 10s | Ограничивает время запроса |
+| `outlierDetection.consecutive5xxErrors` | 5 | Порог последовательных ответов 5xx от backend для исключения endpoint |
+| `baseEjectionTime` / `interval` | 30s / 5s | Базовое время исключения endpoint и интервал анализа |
+
+`connectionPool.http.maxRetries: 1` задаёт дополнительный предел одновременных повторов, но маршруты запрещают сами повторы через `attempts: 0`. `splitExternalLocalOriginErrors: true` разделяет локальные сетевые ошибки и ответы backend. `maxEjectionPercent: 100`, `minHealthPercent: 0` допускают исключение даже единственной неисправной реплики: в этом случае клиент получит 503, пока endpoint не вернётся.
+
+Пределы применяются **отдельно в каждом Envoy**, а не как общий лимит всего сервиса. Они намеренно малы для лабораторной проверки; рабочие значения нужно подбирать нагрузочными замерами. Проверка ниже доказывает ограничение очереди и активных запросов. Исключение endpoint по серии ошибок backend настроено, но искусственные ошибки приложения в этом тесте не создавались.
+
+## Повторение установки
+
+Команды запускаются из корня репозитория в PowerShell после подготовки стенда задания 4. Нужны Helm 3, kubectl и доступ к образам Docker Hub. На локальном стенде Helm расположен в `tmp/task4/bin/windows-amd64/helm.exe`; в командах ниже предполагается, что `helm` доступен через PATH.
+
+```powershell
+# Для другого учебного кластера укажите его kubeconfig и context.
+$env:KUBECONFIG = (Resolve-Path ./tmp/task3/kubeconfig).Path
+$context = "cinemaabyss"
+$istioVersion = "1.30.9"
 
 helm repo add istio https://istio-release.storage.googleapis.com/charts
-helm repo update
+helm repo update istio
+helm upgrade --install istio-base istio/base --version $istioVersion --kube-context $context -n istio-system --create-namespace --set defaultRevision=default --wait
+helm upgrade --install istiod istio/istiod --version $istioVersion --kube-context $context -n istio-system -f src/kubernetes/istio/istiod-values.yaml --wait --timeout 5m
+helm upgrade --install istio-ingressgateway istio/gateway --version $istioVersion --kube-context $context -n istio-system -f src/kubernetes/istio/gateway-values.yaml --wait --timeout 5m
 
-helm install istio-base istio/base -n istio-system --set defaultRevision=default --create-namespace
-helm install istio-ingressgateway istio/gateway -n istio-system
-helm install istiod istio/istiod -n istio-system --wait
-
-helm install cinemaabyss .\src\kubernetes\helm --namespace cinemaabyss --create-namespace
-
-kubectl label namespace cinemaabyss istio-injection=enabled --overwrite
-
-kubectl get namespace -L istio-injection
-
-kubectl apply -f .\src\kubernetes\circuit-breaker-config.yaml -n cinemaabyss
-
+kubectl --context $context label namespace cinemaabyss istio-injection=enabled --overwrite
+helm upgrade --install cinemaabyss ./src/kubernetes/helm --kube-context $context -n cinemaabyss --set istio.enabled=true --wait --atomic --timeout 8m
+kubectl --context $context -n cinemaabyss get pods
+kubectl --context $context apply -f src/kubernetes/circuit-breaker-config.yaml -f src/kubernetes/istio/fortio.yaml
+kubectl --context $context -n cinemaabyss rollout status deployment/fortio --timeout=180s
 ```
 
-Тестирование
+Если для задания 4 применялся собственный values-файл, передайте его и при обновлении. Изменение параметра Helm обновляет pod template и запускает rollout: одна только метка namespace не добавляет Envoy в уже работающие Pod. После обновления у приложений и Fortio ожидается `2/2`, у PostgreSQL/Kafka/ZooKeeper — `1/1`.
 
-# fortio
-```bash
-kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.25/samples/httpbin/sample-client/fortio-deploy.yaml -n cinemaabyss
+## Проверка Fortio
+
+```powershell
+python tests/integration/check_circuit_breaker.py --kubeconfig $env:KUBECONFIG --context $context --output tmp/task5/results
 ```
 
-# Get the fortio pod name
-```bash
-FORTIO_POD=$(kubectl get pod -n cinemaabyss | grep fortio | awk '{print $1}')
+Скрипт проверяет реальные пороги Envoy, затем для каждого сервиса выполняет 20 последовательных запросов, 500 запросов в 50 потоков и ещё 20 последовательных запросов после нагрузки. Сохраняет JSON и вывод Fortio, счётчики до/после и примеры логов `503 UO`. При отсутствии перегрузочных отказов либо ошибке обычных запросов завершается с ошибкой.
 
-kubectl exec -n cinemaabyss $FORTIO_POD -c fortio -- fortio load -c 50 -qps 0 -n 500 -loglevel Warning http://movies-service:8081/api/movies
-```
-Например,
+Те же нагрузочные запросы и статистику можно посмотреть вручную:
 
-```bash
-kubectl exec -n cinemaabyss fortio-deploy-b6757cbbb-7c9qg  -c fortio -- fortio load -c 50 -qps 0 -n 500 -loglevel Warning http://movies-service:8081/api/movies
-```
-
-Вывод будет типа такого
-
-```bash
-IP addresses distribution:
-10.106.113.46:8081: 421
-Code 200 : 79 (15.8 %)
-Code 500 : 22 (4.4 %)
-Code 503 : 399 (79.8 %)
-```
-Можно еще проверить статистику
-
-```bash
-kubectl exec -n cinemaabyss fortio-deploy-b6757cbbb-7c9qg -c istio-proxy -- pilot-agent request GET stats | grep movies-service | grep pending
+```powershell
+$fortioPod = kubectl --context $context -n cinemaabyss get pod -l app=fortio -o jsonpath='{.items[0].metadata.name}'
+kubectl --context $context -n cinemaabyss exec $fortioPod -c fortio -- fortio load -c 50 -qps 0 -n 500 -allow-initial-errors -loglevel Warning http://monolith:8080/api/movies
+kubectl --context $context -n cinemaabyss exec $fortioPod -c fortio -- fortio load -c 50 -qps 0 -n 500 -allow-initial-errors -loglevel Warning http://movies-service:8081/api/movies
+kubectl --context $context -n cinemaabyss exec $fortioPod -c istio-proxy -- pilot-agent request GET stats | Select-String '(monolith|movies-service).*upstream_rq_(pending|active)_overflow'
+kubectl --context $context -n cinemaabyss logs $fortioPod -c istio-proxy --tail=100 | Select-String '503 UO'
 ```
 
-И там смотрим 
+Результат **6 декабря 2026 года, 16:31 МСК**:
 
-```bash
-cluster.outbound|8081||movies-service.cinemaabyss.svc.cluster.local;.upstream_rq_pending_total: 311 - столько раз срабатывал circuit breaker
-You can see 21 for the upstream_rq_pending_overflow value which means 21 calls so far have been flagged for circuit breaking.
+| Сервис | До нагрузки: HTTP 200 | Под нагрузкой: HTTP 200 / 503 | Δ pending overflow | Δ active overflow | После: HTTP 200 |
+| --- | --- | --- | --- | --- | --- |
+| monolith | 20/20 | 6 / 494 | 280 | 214 | 20/20 |
+| movies-service | 20/20 | 10 / 490 | 317 | 173 | 20/20 |
+
+Здесь 503 — ожидаемый отказ Envoy из-за перегрузки: это подтверждается флагом `UO` и ростом `upstream_rq_pending_overflow` / `upstream_rq_active_overflow`. В данном прогоне сумма двух приращений равна числу ответов 503. **`upstream_rq_pending_total` не является счётчиком срабатываний Circuit Breaker**: это число запросов, поставленных в очередь. При повторном запуске распределение ответов может измениться.
+
+Исходные выводы команд доступны в [docs/task5/results](docs/task5/results).
+
+Дополнительно прошли `helm lint --strict` с Istio и без него, `helm test` и Postman: **22 запроса, 42 проверки, 0 ошибок**. `https://cinemaabyss.example.com/api/movies` после нагрузки вернул HTTP 200, `X-Backend: movies` и список фильмов.
+
+## Отключение демонстрации
+
+Стенд оставлен работающим. Чтобы убрать низкие лимиты и нагрузочный клиент, сохранив приложение и данные:
+
+```powershell
+kubectl --context $context delete -f src/kubernetes/circuit-breaker-config.yaml -f src/kubernetes/istio/fortio.yaml
 ```
 
-Приложите скриншот работы circuit breaker'а
-
-Удаляем все
-```bash
-istioctl uninstall --purge
-kubectl delete namespace istio-system
-kubectl delete all --all -n cinemaabyss
-kubectl delete namespace cinemaabyss
-```
+Документация: [установка Istio через Helm](https://istio.io/latest/docs/setup/install/helm/), [поддерживаемые версии](https://istio.io/latest/docs/releases/supported-releases/), [Circuit Breaking](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/), [DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/).

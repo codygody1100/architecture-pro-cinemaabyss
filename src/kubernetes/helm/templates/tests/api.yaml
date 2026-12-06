@@ -5,8 +5,10 @@ metadata:
   name: {{ .Release.Name }}-api-test
   namespace: {{ .Release.Namespace }}
   labels:
+    sidecar.istio.io/inject: {{ .Values.istio.enabled | quote }}
     {{- include "cinemaabyss.labels" . | nindent 4 }}
   annotations:
+    {{- include "cinemaabyss.istioAnnotations" . | nindent 4 }}
     helm.sh/hook: test
     helm.sh/hook-delete-policy: before-hook-creation
 spec:

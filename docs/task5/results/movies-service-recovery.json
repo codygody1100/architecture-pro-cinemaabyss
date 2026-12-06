@@ -1,0 +1,212 @@
+{
+  "RunType": "HTTP",
+  "Labels": "movies-service:8081/api/movies , fortio-5ddc79b546-fp7hs",
+  "StartTime": "2026-12-06T13:31:43.858520149Z",
+  "RequestedQPS": "max",
+  "RequestedDuration": "exactly 20 calls",
+  "ActualQPS": 108.01503243046034,
+  "ActualDuration": 185159413,
+  "NumThreads": 1,
+  "Version": "1.69.4",
+  "DurationHistogram": {
+    "Count": 20,
+    "Min": 0.006581669,
+    "Max": 0.01537895,
+    "Sum": 0.18511417799999996,
+    "Avg": 0.009255708899999998,
+    "StdDev": 0.0021381761871785065,
+    "Data": [
+      {
+        "Start": 0.006581669,
+        "End": 0.007,
+        "Percent": 10,
+        "Count": 2
+      },
+      {
+        "Start": 0.007,
+        "End": 0.008,
+        "Percent": 35,
+        "Count": 5
+      },
+      {
+        "Start": 0.008,
+        "End": 0.009000000000000001,
+        "Percent": 55,
+        "Count": 4
+      },
+      {
+        "Start": 0.009000000000000001,
+        "End": 0.01,
+        "Percent": 60,
+        "Count": 1
+      },
+      {
+        "Start": 0.01,
+        "End": 0.011,
+        "Percent": 90,
+        "Count": 6
+      },
+      {
+        "Start": 0.012,
+        "End": 0.014,
+        "Percent": 95,
+        "Count": 1
+      },
+      {
+        "Start": 0.014,
+        "End": 0.01537895,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.00875
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.010499999999999999
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.011
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.015103160000000001
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.015351371000000003
+      }
+    ]
+  },
+  "ErrorsDurationHistogram": {
+    "Count": 0,
+    "Min": 0,
+    "Max": 0,
+    "Sum": 0,
+    "Avg": 0,
+    "StdDev": 0,
+    "Data": null
+  },
+  "Exactly": 20,
+  "Jitter": false,
+  "Uniform": false,
+  "NoCatchUp": false,
+  "RunID": 0,
+  "AccessLoggerInfo": "",
+  "ID": "2026-12-06-133143_movies_service_8081_api_movies_fortio_5ddc79b546_fp7hs",
+  "RetCodes": {
+    "200": 20
+  },
+  "IPCountMap": {
+    "10.99.6.114:8081": 1
+  },
+  "Insecure": false,
+  "MTLS": false,
+  "CACert": "",
+  "Cert": "",
+  "Key": "",
+  "UnixDomainSocket": "",
+  "URL": "http://movies-service:8081/api/movies",
+  "NumConnections": 1,
+  "Compression": false,
+  "DisableFastClient": false,
+  "HTTP10": false,
+  "H2": false,
+  "DisableKeepAlive": false,
+  "AllowHalfClose": false,
+  "FollowRedirects": false,
+  "Resolve": "",
+  "HTTPReqTimeOut": 3000000000,
+  "UserCredentials": "",
+  "ContentType": "",
+  "Payload": "",
+  "MethodOverride": "",
+  "LogErrors": true,
+  "SequentialWarmup": false,
+  "ConnReuseRange": [
+    0,
+    0
+  ],
+  "NoResolveEachConn": false,
+  "Offset": 0,
+  "Resolution": 0.001,
+  "Sizes": {
+    "Count": 20,
+    "Min": 2644,
+    "Max": 2645,
+    "Sum": 52884,
+    "Avg": 2644.2,
+    "StdDev": 0.39999999925494195,
+    "Data": [
+      {
+        "Start": 2644,
+        "End": 2645,
+        "Percent": 100,
+        "Count": 20
+      }
+    ]
+  },
+  "HeaderSizes": {
+    "Count": 20,
+    "Min": 165,
+    "Max": 166,
+    "Sum": 3304,
+    "Avg": 165.2,
+    "StdDev": 0.39999999999708963,
+    "Data": [
+      {
+        "Start": 165,
+        "End": 166,
+        "Percent": 100,
+        "Count": 20
+      }
+    ]
+  },
+  "Sockets": [
+    1
+  ],
+  "SocketCount": 1,
+  "ConnectionStats": {
+    "Count": 1,
+    "Min": 0.000141574,
+    "Max": 0.000141574,
+    "Sum": 0.000141574,
+    "Avg": 0.000141574,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 0.000141574,
+        "End": 0.000141574,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.000141574
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.000141574
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.000141574
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.000141574
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.000141574
+      }
+    ]
+  },
+  "AbortOn": 0
+}

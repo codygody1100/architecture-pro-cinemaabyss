@@ -73,3 +73,13 @@ app.kubernetes.io/instance: {{ .Release.Name }}
       cpu: 100m
       memory: 64Mi
 {{- end }}
+
+{{/* Native Envoy starts before wait-for-database and exits with test pods. */}}
+{{- define "cinemaabyss.istioAnnotations" -}}
+{{- if .Values.istio.enabled }}
+{{- if not (semverCompare ">=1.29.0-0" .Capabilities.KubeVersion.Version) }}
+{{- fail "istio.enabled requires Kubernetes >= 1.29 with native sidecars enabled" }}
+{{- end }}
+sidecar.istio.io/nativeSidecar: "true"
+{{- end }}
+{{- end }}

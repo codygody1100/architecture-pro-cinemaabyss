@@ -1,5 +1,8 @@
 # Image pull secrets
 imagePullSecrets: [] # Public images; optionally use [{name: registry-secret}].
+# Enable after installing Istio. Native sidecars require Kubernetes >= 1.29.
+istio:
+  enabled: false
 # Database configuration
 database:
   host: postgres

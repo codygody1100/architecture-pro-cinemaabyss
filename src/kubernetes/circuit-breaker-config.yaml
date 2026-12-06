@@ -1,0 +1,90 @@
+# Deliberately low limits for the Fortio demonstration. Size from load tests
+# before production use. Limits apply independently in each caller's Envoy.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: monolith-circuit-breaker
+  namespace: cinemaabyss
+spec:
+  host: monolith.cinemaabyss.svc.cluster.local
+  exportTo: ["."]
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 1
+        connectTimeout: 1s
+      http:
+        http1MaxPendingRequests: 1
+        http2MaxRequests: 1
+        maxRequestsPerConnection: 1
+        maxRetries: 1
+    outlierDetection:
+      splitExternalLocalOriginErrors: true
+      consecutive5xxErrors: 5
+      interval: 5s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 100
+      minHealthPercent: 0
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: movies-circuit-breaker
+  namespace: cinemaabyss
+spec:
+  host: movies-service.cinemaabyss.svc.cluster.local
+  exportTo: ["."]
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 1
+        connectTimeout: 1s
+      http:
+        http1MaxPendingRequests: 1
+        http2MaxRequests: 1
+        maxRequestsPerConnection: 1
+        maxRetries: 1
+    outlierDetection:
+      splitExternalLocalOriginErrors: true
+      consecutive5xxErrors: 5
+      interval: 5s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 100
+      minHealthPercent: 0
+---
+# Explicitly disable HTTP retries so they cannot hide overload responses.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: monolith-no-retries
+  namespace: cinemaabyss
+spec:
+  hosts: [monolith.cinemaabyss.svc.cluster.local]
+  exportTo: ["."]
+  http:
+    - route:
+        - destination:
+            host: monolith.cinemaabyss.svc.cluster.local
+            port:
+              number: 8080
+      retries:
+        attempts: 0
+      timeout: 10s
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: movies-no-retries
+  namespace: cinemaabyss
+spec:
+  hosts: [movies-service.cinemaabyss.svc.cluster.local]
+  exportTo: ["."]
+  http:
+    - route:
+        - destination:
+            host: movies-service.cinemaabyss.svc.cluster.local
+            port:
+              number: 8081
+      retries:
+        attempts: 0
+      timeout: 10s

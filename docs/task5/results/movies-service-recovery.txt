@@ -1,0 +1,31 @@
+{"ts":1796563903.856024,"level":"info","r":1,"file":"logger.go","line":298,"msg":"Log level is now 3 Warning (was 2 Info)"}
+Fortio 1.69.4 running at 0 queries per second, 16->16 procs, for 20 calls: http://movies-service:8081/api/movies
+Starting at max qps with 1 thread(s) [gomax 16] for exactly 20 calls (20 per thread + 0)
+Ended after 185.159413ms : 20 calls. qps=108.02
+Aggregated Function Time : count 20 avg 0.0092557089 +/- 0.002138 min 0.006581669 max 0.01537895 sum 0.185114178
+# range, mid point, percentile, count
+>= 0.00658167 <= 0.007 , 0.00679083 , 10.00, 2
+> 0.007 <= 0.008 , 0.0075 , 35.00, 5
+> 0.008 <= 0.009 , 0.0085 , 55.00, 4
+> 0.009 <= 0.01 , 0.0095 , 60.00, 1
+> 0.01 <= 0.011 , 0.0105 , 90.00, 6
+> 0.012 <= 0.014 , 0.013 , 95.00, 1
+> 0.014 <= 0.015379 , 0.0146895 , 100.00, 1
+# target 50% 0.00875
+# target 75% 0.0105
+# target 90% 0.011
+# target 99% 0.0151032
+# target 99.9% 0.0153514
+Error cases : no data
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.99.6.114:8081, connection timing : count 1 avg 0.000141574 +/- 0 min 0.000141574 max 0.000141574 sum 0.000141574
+Connection time (s) : count 1 avg 0.000141574 +/- 0 min 0.000141574 max 0.000141574 sum 0.000141574
+Sockets used: 1 (for perfect keepalive, would be 1)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.99.6.114:8081: 1
+Code 200 : 20 (100.0 %)
+Response Header Sizes : count 20 avg 165.2 +/- 0.4 min 165 max 166 sum 3304
+Response Body/Total Sizes : count 20 avg 2644.2 +/- 0.4 min 2644 max 2645 sum 52884
+All done 20 calls (plus 0 warmup) 9.256 ms avg, 108.0 qps
+Successfully wrote 4066 bytes of Json data to stdout

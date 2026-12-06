@@ -19,10 +19,12 @@ spec:
   template:
     metadata:
       annotations:
+        {{- include "cinemaabyss.istioAnnotations" . | nindent 8 }}
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
         app: proxy-service
+        sidecar.istio.io/inject: {{ .Values.istio.enabled | quote }}
     spec:
       terminationGracePeriodSeconds: 30
       {{- with .Values.imagePullSecrets }}

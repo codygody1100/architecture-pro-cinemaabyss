@@ -21,10 +21,12 @@ spec:
   template:
     metadata:
       annotations:
+        {{- include "cinemaabyss.istioAnnotations" . | nindent 8 }}
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
         checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
         app: monolith
+        sidecar.istio.io/inject: {{ .Values.istio.enabled | quote }}
     spec:
       initContainers:
         {{- include "cinemaabyss.waitForDatabase" . | nindent 8 }}
@@ -33,7 +35,8 @@ spec:
         image: {{ .Values.monolith.image.repository }}:{{ .Values.monolith.image.tag }}
         imagePullPolicy: {{ .Values.monolith.image.pullPolicy }}
         ports:
-        - containerPort: {{ .Values.monolith.service.targetPort }}
+        - name: http
+          containerPort: {{ .Values.monolith.service.targetPort }}
         env:
         - name: PORT
           value: "{{ .Values.monolith.service.targetPort }}"
@@ -77,7 +80,9 @@ spec:
   selector:
     app: monolith
   ports:
-  - port: {{ .Values.monolith.service.port }}
+  - name: http
+    appProtocol: http
+    port: {{ .Values.monolith.service.port }}
     targetPort: {{ .Values.monolith.service.targetPort }}
   type: {{ .Values.monolith.service.type }}
 {{- end }}

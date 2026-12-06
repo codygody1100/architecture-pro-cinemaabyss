@@ -1,0 +1,27 @@
+{"ts":1796563902.446874,"level":"info","r":1,"file":"logger.go","line":298,"msg":"Log level is now 3 Warning (was 2 Info)"}
+Fortio 1.69.4 running at 0 queries per second, 16->16 procs, for 20 calls: http://monolith:8080/api/movies
+Starting at max qps with 1 thread(s) [gomax 16] for exactly 20 calls (20 per thread + 0)
+Ended after 118.998724ms : 20 calls. qps=168.07
+Aggregated Function Time : count 20 avg 0.0059482981 +/- 0.0005438 min 0.005075206 max 0.007071142 sum 0.118965961
+# range, mid point, percentile, count
+>= 0.00507521 <= 0.006 , 0.0055376 , 55.00, 11
+> 0.006 <= 0.007 , 0.0065 , 95.00, 8
+> 0.007 <= 0.00707114 , 0.00703557 , 100.00, 1
+# target 50% 0.00590752
+# target 75% 0.0065
+# target 90% 0.006875
+# target 99% 0.00705691
+# target 99.9% 0.00706972
+Error cases : no data
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.111.119.116:8080, connection timing : count 1 avg 0.000115018 +/- 0 min 0.000115018 max 0.000115018 sum 0.000115018
+Connection time (s) : count 1 avg 0.000115018 +/- 0 min 0.000115018 max 0.000115018 sum 0.000115018
+Sockets used: 1 (for perfect keepalive, would be 1)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.111.119.116:8080: 1
+Code 200 : 20 (100.0 %)
+Response Header Sizes : count 20 avg 165 +/- 0 min 165 max 165 sum 3300
+Response Body/Total Sizes : count 20 avg 2644 +/- 0 min 2644 max 2644 sum 52880
+All done 20 calls (plus 0 warmup) 5.948 ms avg, 168.1 qps
+Successfully wrote 3560 bytes of Json data to stdout

@@ -100,3 +100,7 @@ Checksum-аннотации ConfigMap и Secret в Deployment автоматич
 При `helm uninstall` PVC Kafka и ZooKeeper сохраняются через `helm.sh/resource-policy: keep`, PostgreSQL сохраняет PVC StatefulSet. Данные Kafka и ZooKeeper сохраняйте или сбрасывайте вместе: очистка только ZooKeeper приводит к несовпадению cluster ID с брокером. Удаление namespace удаляет и PVC. Init SQL выполняется только для пустого хранилища PostgreSQL.
 
 Фактические результаты проверки — в [docs/task4](../../../docs/task4/README.md).
+
+## Istio (задание 5)
+
+`istio.enabled: true` включает native Envoy sidecars для четырёх Deployment приложений и тестового Pod. Сначала установите Istio; нужен Kubernetes ≥ 1.29 с включёнными native sidecars. Значение по умолчанию — `false`. Для инфраструктурных StatefulSet инъекция явно выключена. Инструкция установки и проверка Fortio приведены в [задании 5](../../../Project_template.md#задание-5-istio-и-circuit-breaker).
