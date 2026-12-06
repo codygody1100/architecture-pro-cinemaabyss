@@ -50,20 +50,36 @@ app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
-{{/*
-Create the name of the service account to use
-*/}}
-{{- define "cinemaabyss.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "cinemaabyss.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
-{{- end }}
+{{/* Wait for TCP PostgreSQL readiness before applications call db.Ping(). */}}
+{{- define "cinemaabyss.waitForDatabase" -}}
+- name: wait-for-database
+  image: "{{ .Values.database.image.repository }}:{{ .Values.database.image.tag }}"
+  imagePullPolicy: {{ .Values.database.image.pullPolicy }}
+  command: ["sh", "-ec", "until pg_isready; do sleep 2; done"]
+  env:
+    - name: PGHOST
+      value: {{ .Values.database.host | quote }}
+    - name: PGPORT
+      value: {{ .Values.database.port | quote }}
+    - name: PGUSER
+      value: {{ .Values.database.user | quote }}
+    - name: PGDATABASE
+      value: {{ .Values.database.name | quote }}
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
 {{- end }}
 
-{{/*
-Return the namespace
-*/}}
-{{- define "cinemaabyss.namespace" -}}
-{{- default .Values.global.namespace .Release.Namespace }}
+{{/* Native Envoy starts before wait-for-database and exits with test pods. */}}
+{{- define "cinemaabyss.istioAnnotations" -}}
+{{- if .Values.istio.enabled }}
+{{- if not (semverCompare ">=1.29.0-0" .Capabilities.KubeVersion.Version) }}
+{{- fail "istio.enabled requires Kubernetes >= 1.29 with native sidecars enabled" }}
+{{- end }}
+sidecar.istio.io/nativeSidecar: "true"
+{{- end }}
 {{- end }}

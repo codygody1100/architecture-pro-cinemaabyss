@@ -1,0 +1,13 @@
+# Keep the existing nginx TLS entry point; this gateway is internal for now.
+service:
+  type: ClusterIP
+autoscaling:
+  enabled: false
+replicaCount: 1
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi

@@ -1,0 +1,188 @@
+{
+  "RunType": "HTTP",
+  "Labels": "monolith:8080/api/movies , fortio-5ddc79b546-fp7hs",
+  "StartTime": "2026-12-06T13:31:42.448257332Z",
+  "RequestedQPS": "max",
+  "RequestedDuration": "exactly 20 calls",
+  "ActualQPS": 168.06902904269796,
+  "ActualDuration": 118998724,
+  "NumThreads": 1,
+  "Version": "1.69.4",
+  "DurationHistogram": {
+    "Count": 20,
+    "Min": 0.005075206,
+    "Max": 0.007071142,
+    "Sum": 0.11896596100000001,
+    "Avg": 0.00594829805,
+    "StdDev": 0.000543814818390824,
+    "Data": [
+      {
+        "Start": 0.005075206,
+        "End": 0.006,
+        "Percent": 55,
+        "Count": 11
+      },
+      {
+        "Start": 0.006,
+        "End": 0.007,
+        "Percent": 95,
+        "Count": 8
+      },
+      {
+        "Start": 0.007,
+        "End": 0.007071142,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.0059075206000000005
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.006500000000000001
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.006875
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0070569136
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.00706971916
+      }
+    ]
+  },
+  "ErrorsDurationHistogram": {
+    "Count": 0,
+    "Min": 0,
+    "Max": 0,
+    "Sum": 0,
+    "Avg": 0,
+    "StdDev": 0,
+    "Data": null
+  },
+  "Exactly": 20,
+  "Jitter": false,
+  "Uniform": false,
+  "NoCatchUp": false,
+  "RunID": 0,
+  "AccessLoggerInfo": "",
+  "ID": "2026-12-06-133142_monolith_8080_api_movies_fortio_5ddc79b546_fp7hs",
+  "RetCodes": {
+    "200": 20
+  },
+  "IPCountMap": {
+    "10.111.119.116:8080": 1
+  },
+  "Insecure": false,
+  "MTLS": false,
+  "CACert": "",
+  "Cert": "",
+  "Key": "",
+  "UnixDomainSocket": "",
+  "URL": "http://monolith:8080/api/movies",
+  "NumConnections": 1,
+  "Compression": false,
+  "DisableFastClient": false,
+  "HTTP10": false,
+  "H2": false,
+  "DisableKeepAlive": false,
+  "AllowHalfClose": false,
+  "FollowRedirects": false,
+  "Resolve": "",
+  "HTTPReqTimeOut": 3000000000,
+  "UserCredentials": "",
+  "ContentType": "",
+  "Payload": "",
+  "MethodOverride": "",
+  "LogErrors": true,
+  "SequentialWarmup": false,
+  "ConnReuseRange": [
+    0,
+    0
+  ],
+  "NoResolveEachConn": false,
+  "Offset": 0,
+  "Resolution": 0.001,
+  "Sizes": {
+    "Count": 20,
+    "Min": 2644,
+    "Max": 2644,
+    "Sum": 52880,
+    "Avg": 2644,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 2644,
+        "End": 2644,
+        "Percent": 100,
+        "Count": 20
+      }
+    ]
+  },
+  "HeaderSizes": {
+    "Count": 20,
+    "Min": 165,
+    "Max": 165,
+    "Sum": 3300,
+    "Avg": 165,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 165,
+        "End": 165,
+        "Percent": 100,
+        "Count": 20
+      }
+    ]
+  },
+  "Sockets": [
+    1
+  ],
+  "SocketCount": 1,
+  "ConnectionStats": {
+    "Count": 1,
+    "Min": 0.000115018,
+    "Max": 0.000115018,
+    "Sum": 0.000115018,
+    "Avg": 0.000115018,
+    "StdDev": 0,
+    "Data": [
+      {
+        "Start": 0.000115018,
+        "End": 0.000115018,
+        "Percent": 100,
+        "Count": 1
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.000115018
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.000115018
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.000115018
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.000115018
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.000115018
+      }
+    ]
+  },
+  "AbortOn": 0
+}

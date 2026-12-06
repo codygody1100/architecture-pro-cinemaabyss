@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3340" height="1740" viewBox="0 0 3340 1740" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Кинобездна — To-Be, C4 Container diagram</title>
+<desc id="diagram-desc">Три клиентских приложения, API Gateway, шесть доменных сервисов с отдельными хранилищами, Kafka и внешние интеграции.</desc>
+<defs>
+<marker id="arrow-sync" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="9" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 12 5 L 0 10 z" fill="#526779"/></marker>
+<marker id="arrow-event" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="9" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 12 5 L 0 10 z" fill="#7B4397"/></marker>
+<marker id="arrow-media" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="9" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 12 5 L 0 10 z" fill="#B56623"/></marker>
+</defs>
+<rect width="3340" height="1740" fill="white"/>
+<rect x="50" y="250" width="2650" height="1310" rx="12" fill="#F8FAFD" stroke="#8796A6" stroke-width="2" stroke-dasharray="10 7"/>
+<polyline points="1430,240 830,305" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1430,240 1430,305" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1430,240 2030,305" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="830,420 830,490 1250,490 1250,520" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1430,420 1430,490 1430,490 1430,520" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="2030,420 2030,490 1610,490 1610,520" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1195,655 1195,680 265,680 265,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="265,965 265,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1285,655 1285,705 695,705 695,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="695,965 695,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1375,655 1375,730 1125,730 1125,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1125,965 1125,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1465,655 1465,730 1555,730 1555,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1555,965 1555,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1555,655 1555,705 1985,705 1985,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1985,965 1985,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1645,655 1645,680 2415,680 2415,810" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="2415,965 2415,1075" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="440,945 465,945 465,1230 325,1230 325,1360" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="870,945 895,945 895,1230 755,1230 755,1360" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="1300,945 1325,945 1325,1230 1185,1230 1185,1360" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="2160,945 2185,945 2185,1230 2045,1230 2045,1360" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="1035,1360 1035,1215 925,1215 925,925 950,925" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="1465,1360 1465,1230 1355,1230 1355,925 1380,925" fill="none" stroke="#7B4397" stroke-width="2" stroke-dasharray="9 6" marker-end="url(#arrow-event)"/>
+<polyline points="2240,875 2160,875" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1730,855 1760,855 1760,745 2730,745 2730,720 2840,720" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1300,855 1325,855 1325,992 2745,992 2745,1030 2840,1030" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="2590,850 2780,850 2780,1005 2840,1005" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="2160,915 2205,915 2205,1018 2800,1018 2800,1220 2840,1220" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="2160,935 2225,935 2225,1215 2820,1215 2820,1460 2840,1460" fill="none" stroke="#526779" stroke-width="2"  marker-end="url(#arrow-sync)"/>
+<polyline points="1010,360 1045,360 1045,435 2760,435 2760,930 2840,930" fill="none" stroke="#B56623" stroke-width="2"  marker-end="url(#arrow-media)"/>
+<polyline points="1610,360 1645,360 1645,458 2785,458 2785,955 2840,955" fill="none" stroke="#B56623" stroke-width="2"  marker-end="url(#arrow-media)"/>
+<polyline points="2210,360 2245,360 2245,481 2810,481 2810,980 2840,980" fill="none" stroke="#B56623" stroke-width="2"  marker-end="url(#arrow-media)"/>
+<rect x="1265" y="145" width="330" height="95" rx="8" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<text x="1430.0" y="177" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">Зритель</tspan></text>
+<text x="1430.0" y="202" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1430.0" dy="0">[Person]</tspan></text>
+<text x="1430.0" y="228" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">Смотрит и оценивает фильмы</tspan></text>
+<rect x="650" y="305" width="360" height="115" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="830.0" y="337" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="830.0" dy="0">Web-приложение</tspan></text>
+<text x="830.0" y="362" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="830.0" dy="0">[Container: JavaScript / HTML]</tspan></text>
+<text x="830.0" y="388" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="830.0" dy="0">Каталог, личный кабинет, плеер</tspan></text>
+<rect x="1250" y="305" width="360" height="115" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="1430.0" y="337" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">Мобильное приложение</tspan></text>
+<text x="1430.0" y="362" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1430.0" dy="0">[Container: Android / iOS]</tspan></text>
+<text x="1430.0" y="388" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">Каталог, личный кабинет, плеер</tspan></text>
+<rect x="1850" y="305" width="360" height="115" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="2030.0" y="337" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="2030.0" dy="0">Smart TV-приложение</tspan></text>
+<text x="2030.0" y="362" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="2030.0" dy="0">[Container: TV SDK]</tspan></text>
+<text x="2030.0" y="388" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="2030.0" dy="0">Каталог, личный кабинет, плеер</tspan></text>
+<rect x="1135" y="520" width="590" height="135" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="1430.0" y="552" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">API Gateway / адаптация для клиентов</tspan></text>
+<text x="1430.0" y="577" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1430.0" dy="0">[Container: Go]</tspan></text>
+<text x="1430.0" y="603" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1430.0" dy="0">Единая точка REST API; проверка токенов,</tspan><tspan x="1430.0" dy="22">маршрутизация, состав и агрегация ответов</tspan></text>
+<rect x="90" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="265.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="265.0" dy="0">Пользователи · Users</tspan></text>
+<text x="265.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="265.0" dy="0">[Container: Go]</tspan></text>
+<text x="265.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="265.0" dy="0">Учётные записи и аутентификация;</tspan><tspan x="265.0" dy="22">профиль, роли и сессии</tspan></text>
+<path d="M 90 1091 A 175.0 16 0 0 1 440 1091 L 440 1174 A 175.0 16 0 0 1 90 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="265.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="265.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="265.0" dy="0">Users DB</tspan></text>
+<text x="265.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="265.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="265.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="265.0" dy="0">Профили, учётные данные, сессии</tspan></text>
+<rect x="520" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="695.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="695.0" dy="0">Активность · Activity</tspan></text>
+<text x="695.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="695.0" dy="0">[Container: Go]</tspan></text>
+<text x="695.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="695.0" dy="0">Оценки, папки избранного,</tspan><tspan x="695.0" dy="22">история и прогресс просмотра</tspan></text>
+<path d="M 520 1091 A 175.0 16 0 0 1 870 1091 L 870 1174 A 175.0 16 0 0 1 520 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="695.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="695.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="695.0" dy="0">Activity DB</tspan></text>
+<text x="695.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="695.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="695.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="695.0" dy="0">Оценки, избранное, история</tspan></text>
+<rect x="950" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="1125.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1125.0" dy="0">Каталог · Movies</tspan></text>
+<text x="1125.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1125.0" dy="0">[Container: Go]</tspan></text>
+<text x="1125.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1125.0" dy="0">Фильмы, жанры, актёры;</tspan><tspan x="1125.0" dy="22">импорт метаданных, проекция рейтинга</tspan></text>
+<path d="M 950 1091 A 175.0 16 0 0 1 1300 1091 L 1300 1174 A 175.0 16 0 0 1 950 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="1125.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="1125.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1125.0" dy="0">Movies DB</tspan></text>
+<text x="1125.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1125.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="1125.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1125.0" dy="0">Метаданные и агрегат рейтинга</tspan></text>
+<rect x="1380" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="1555.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1555.0" dy="0">Рекомендации</tspan></text>
+<text x="1555.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1555.0" dy="0">[Container: Go]</tspan></text>
+<text x="1555.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1555.0" dy="0">Адаптер внешней системы;</tspan><tspan x="1555.0" dy="22">готовые персональные подборки</tspan></text>
+<path d="M 1380 1091 A 175.0 16 0 0 1 1730 1091 L 1730 1174 A 175.0 16 0 0 1 1380 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="1555.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="1555.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1555.0" dy="0">Recommendations DB</tspan></text>
+<text x="1555.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1555.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="1555.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1555.0" dy="0">Подборки, задания и их статусы</tspan></text>
+<rect x="1810" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="1985.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1985.0" dy="0">Коммерция · Billing</tspan></text>
+<text x="1985.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1985.0" dy="0">[Container: Go]</tspan></text>
+<text x="1985.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1985.0" dy="0">Платежи, подписки, скидки;</tspan><tspan x="1985.0" dy="22">проверка права на просмотр</tspan></text>
+<path d="M 1810 1091 A 175.0 16 0 0 1 2160 1091 L 2160 1174 A 175.0 16 0 0 1 1810 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="1985.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="1985.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1985.0" dy="0">Billing DB</tspan></text>
+<text x="1985.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1985.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="1985.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1985.0" dy="0">Платежи, подписки, промоакции</tspan></text>
+<rect x="2240" y="810" width="350" height="155" rx="8" fill="#1168BD" stroke="#1168BD" stroke-width="2"/>
+<text x="2415.0" y="842" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="2415.0" dy="0">Просмотр · Playback</tspan></text>
+<text x="2415.0" y="867" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="2415.0" dy="0">[Container: Go]</tspan></text>
+<text x="2415.0" y="893" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="2415.0" dy="0">Доступ к источникам видео;</tspan><tspan x="2415.0" dy="22">проверка подписки, выдача URL</tspan></text>
+<path d="M 2240 1091 A 175.0 16 0 0 1 2590 1091 L 2590 1174 A 175.0 16 0 0 1 2240 1174 Z" fill="#08427B" stroke="#08427B" stroke-width="2"/>
+<ellipse cx="2415.0" cy="1091" rx="175.0" ry="16" fill="#08427B" stroke="#85B4DB" stroke-width="1.2"/>
+<text x="2415.0" y="1128" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="2415.0" dy="0">Playback DB</tspan></text>
+<text x="2415.0" y="1153" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="2415.0" dy="0">[Container: PostgreSQL]</tspan></text>
+<text x="2415.0" y="1179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="2415.0" dy="0">Источники, доступность, сеансы</tspan></text>
+<rect x="100" y="1360" width="2500" height="115" rx="8" fill="#7B4397" stroke="#7B4397" stroke-width="2"/>
+<text x="1350.0" y="1392" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="1350.0" dy="0">Событийный обмен</tspan></text>
+<text x="1350.0" y="1417" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="1350.0" dy="0">[Container: Apache Kafka]</tspan></text>
+<text x="1350.0" y="1443" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="1350.0" dy="0">Топики доменов: user-events · activity-events · movie-events · payment-events · subscription-events</tspan><tspan x="1350.0" dy="22">Производители публикуют события; каждый потребитель читает их своей consumer group</tspan></text>
+<rect x="2840" y="650" width="420" height="140" rx="8" fill="#687783" stroke="#687783" stroke-width="2"/>
+<text x="3050.0" y="682" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Рекомендательная система</tspan></text>
+<text x="3050.0" y="707" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="3050.0" dy="0">[External Software System]</tspan></text>
+<text x="3050.0" y="733" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Асинхронно рассчитывает подборки;</tspan><tspan x="3050.0" dy="22">поставщик уже используется</tspan></text>
+<rect x="2840" y="900" width="420" height="160" rx="8" fill="#687783" stroke="#687783" stroke-width="2"/>
+<text x="3050.0" y="932" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Источники контента / CDN</tspan></text>
+<text x="3050.0" y="957" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="3050.0" dy="0">[External Software System]</tspan></text>
+<text x="3050.0" y="983" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Каталоги и видеопотоки поставщиков;</tspan><tspan x="3050.0" dy="22">доставка видео напрямую клиентам</tspan></text>
+<rect x="2840" y="1150" width="420" height="140" rx="8" fill="#687783" stroke="#687783" stroke-width="2"/>
+<text x="3050.0" y="1182" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Платёжные системы</tspan></text>
+<text x="3050.0" y="1207" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="3050.0" dy="0">[External Software System]</tspan></text>
+<text x="3050.0" y="1233" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Проведение платежей;</tspan><tspan x="3050.0" dy="22">получение статусов операций</tspan></text>
+<rect x="2840" y="1390" width="420" height="140" rx="8" fill="#687783" stroke="#687783" stroke-width="2"/>
+<text x="3050.0" y="1422" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Маркетплейсы и лояльность</tspan></text>
+<text x="3050.0" y="1447" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#E3EFF9" text-anchor="middle"><tspan x="3050.0" dy="0">[External Software System]</tspan></text>
+<text x="3050.0" y="1473" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="white" text-anchor="middle"><tspan x="3050.0" dy="0">Партнёрские покупки и скидки;</tspan><tspan x="3050.0" dy="22">сверка операций</tspan></text>
+<rect x="1075.0" y="256.9" width="110" height="26.2" fill="white" rx="3"/>
+<text x="1130.0" y="274.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1130.0" dy="0">Использует</tspan></text>
+<rect x="1375.0" y="256.9" width="110" height="26.2" fill="white" rx="3"/>
+<text x="1430.0" y="274.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1430.0" dy="0">Использует</tspan></text>
+<rect x="1675.0" y="256.9" width="110" height="26.2" fill="white" rx="3"/>
+<text x="1730.0" y="274.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1730.0" dy="0">Использует</tspan></text>
+<rect x="750.0" y="445.6" width="160" height="28.8" fill="white" rx="3"/>
+<text x="830" y="465.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="830" dy="0">REST / HTTPS</tspan></text>
+<rect x="1350.0" y="445.6" width="160" height="28.8" fill="white" rx="3"/>
+<text x="1430" y="465.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1430" dy="0">REST / HTTPS</tspan></text>
+<rect x="1950.0" y="445.6" width="160" height="28.8" fill="white" rx="3"/>
+<text x="2030" y="465.6" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2030" dy="0">REST / HTTPS</tspan></text>
+<rect x="95.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="265" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="265" dy="0">Профиль и вход</tspan><tspan x="265" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="115.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="265" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="265" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="525.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="695" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="695" dy="0">Оценки, избранное, история</tspan><tspan x="695" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="545.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="695" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="695" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="955.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="1125" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1125" dy="0">Каталог и метаданные</tspan><tspan x="1125" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="975.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="1125" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1125" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="1385.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="1555" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1555" dy="0">Готовые подборки</tspan><tspan x="1555" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="1405.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="1555" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1555" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="1815.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="1985" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1985" dy="0">Платежи и подписки</tspan><tspan x="1985" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="1835.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="1985" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1985" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="2245.0" y="755.2" width="340" height="49.6" fill="white" rx="3"/>
+<text x="2415" y="775.2" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2415" dy="0">Запуск воспроизведения</tspan><tspan x="2415" dy="20.8">REST / HTTPS</tspan></text>
+<rect x="2265.0" y="1034.25" width="300" height="27.5" fill="white" rx="3"/>
+<text x="2415" y="1053.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2415" dy="0">Чтение / запись · SQL/TLS</tspan></text>
+<rect x="145.0" y="1276.5" width="360" height="47.0" fill="white" rx="3"/>
+<text x="325" y="1295.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="325" dy="0">Публикует: user.registered / user.updated</tspan><tspan x="325" dy="19.5">Kafka / TLS</tspan></text>
+<rect x="575.0" y="1276.5" width="360" height="47.0" fill="white" rx="3"/>
+<text x="755" y="1295.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="755" dy="0">Публикует: view.recorded / rating.changed</tspan><tspan x="755" dy="19.5">Kafka / TLS</tspan></text>
+<rect x="1005.0" y="1276.5" width="360" height="47.0" fill="white" rx="3"/>
+<text x="1185" y="1295.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="1185" dy="0">Публикует: movie.updated</tspan><tspan x="1185" dy="19.5">Kafka / TLS</tspan></text>
+<rect x="1865.0" y="1276.5" width="360" height="47.0" fill="white" rx="3"/>
+<text x="2045" y="1295.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="2045" dy="0">Публикует: payment.* / subscription.*</tspan><tspan x="2045" dy="19.5">Kafka / TLS</tspan></text>
+<rect x="915.0" y="1226.5" width="240" height="47.0" fill="white" rx="3"/>
+<text x="1035" y="1245.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="1035" dy="0">Читает: rating.changed</tspan><tspan x="1035" dy="19.5">Kafka / TLS</tspan></text>
+<rect x="1320.0" y="1276.5" width="340" height="47.0" fill="white" rx="3"/>
+<text x="1490" y="1295.5" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#7B4397" text-anchor="middle"><tspan x="1490" dy="0">Читает: view.*, rating.*,</tspan><tspan x="1490" dy="19.5">movie.*, user.* · Kafka / TLS</tspan></text>
+<rect x="2162.5" y="807.6" width="75" height="54.800000000000004" fill="white" rx="3"/>
+<text x="2200" y="823.6" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2200" dy="0">Право</tspan><tspan x="2200" dy="15.600000000000001">доступа</tspan><tspan x="2200" dy="15.600000000000001">HTTPS</tspan></text>
+<rect x="1980.0" y="731.25" width="600" height="27.5" fill="white" rx="3"/>
+<text x="2280" y="750.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2280" dy="0">Запускает задания / получает результат · HTTPS jobs/polling</tspan></text>
+<rect x="1482.5" y="978.25" width="355" height="27.5" fill="white" rx="3"/>
+<text x="1660" y="997.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="1660" dy="0">Импортирует метаданные · HTTPS</tspan></text>
+<rect x="2620.0" y="827.8" width="160" height="44.4" fill="white" rx="3"/>
+<text x="2700" y="845.8" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2700" dy="0">Получает URL</tspan><tspan x="2700" dy="18.2">HTTPS</tspan></text>
+<rect x="2397.5" y="1004.25" width="285" height="27.5" fill="white" rx="3"/>
+<text x="2540" y="1023.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2540" dy="0">Платёж / статус · HTTPS</tspan></text>
+<rect x="2365.0" y="1201.25" width="310" height="27.5" fill="white" rx="3"/>
+<text x="2520" y="1220.25" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#526779" text-anchor="middle"><tspan x="2520" dy="0">Скидки и покупки · HTTPS</tspan></text>
+<rect x="2150.0" y="421.9" width="540" height="26.2" fill="white" rx="3"/>
+<text x="2420" y="439.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#B56623" text-anchor="middle"><tspan x="2420" dy="0">Web: видеопоток по URL · HLS/DASH / HTTPS</tspan></text>
+<rect x="2150.0" y="444.9" width="540" height="26.2" fill="white" rx="3"/>
+<text x="2420" y="462.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#B56623" text-anchor="middle"><tspan x="2420" dy="0">Mobile: видеопоток по URL · HLS/DASH / HTTPS</tspan></text>
+<rect x="2150.0" y="467.9" width="540" height="26.2" fill="white" rx="3"/>
+<text x="2420" y="485.9" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#B56623" text-anchor="middle"><tspan x="2420" dy="0">TV: видеопоток по URL · HLS/DASH / HTTPS</tspan></text>
+<text x="60" y="66" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#19324A" text-anchor="start"><tspan x="60" dy="0">Кинобездна · To-Be · C4: диаграмма контейнеров</tspan></text>
+<text x="60" y="110" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#19324A" text-anchor="start"><tspan x="60" dy="0">Целевая декомпозиция. Первый релиз сохраняет монолит; этапы перехода описаны в Project_template.md.</tspan></text>
+<text x="70" y="278" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#19324A" text-anchor="start"><tspan x="70" dy="0">Кинобездна [Software System]</tspan></text>
+<text x="2840" y="290" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#19324A" text-anchor="start"><tspan x="2840" dy="0">Внешние системы</tspan><tspan x="2840" dy="27.0">Граница владения проходит</tspan><tspan x="2840" dy="27.0">по пунктирной рамке.</tspan></text>
+<text x="130" y="1512" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#19324A" text-anchor="start"><tspan x="130" dy="0">Развёртывание: backend в Kubernetes, Helm, rolling updates. Базы изолированы логически; кластер PostgreSQL может быть общим.</tspan></text>
+<text x="60" y="1612" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#19324A" text-anchor="start"><tspan x="60" dy="0">Условные обозначения</tspan></text>
+<text x="60" y="1648" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#19324A" text-anchor="start"><tspan x="60" dy="0">Синий — приложение; тёмно-синий — пользователь или хранилище; цилиндр — БД; серый — внешняя система.</tspan><tspan x="60" dy="24.3">Контейнер C4 — приложение или хранилище, а не Kubernetes Pod. Стрелка показывает инициатора вызова или направление события.</tspan></text>
+<text x="1900" y="1618" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#19324A" text-anchor="start"><tspan x="1900" dy="0">Сплошная серая линия — синхронный API / SQL; ответ не рисуется отдельно.</tspan><tspan x="1900" dy="24.3">Пунктирная фиолетовая — асинхронные события Kafka.</tspan><tspan x="1900" dy="24.3">Оранжевая — прямая доставка видео, в обход backend.</tspan><tspan x="1900" dy="24.3">HTTPS jobs/polling — HTTP-вызовы асинхронного задания.</tspan></text>
+</svg>

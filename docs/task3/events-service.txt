@@ -1,0 +1,13 @@
+2026/12/06 12:43:17 events port=8082 group=cinemaabyss-events-mvp topics=[movie-events user-events payment-events]
+2026/12/06 12:43:50 published event_id=7d7015af4a9dfbac3b903b036f1be499 topic=movie-events partition=0 offset=2
+2026/12/06 12:43:50 consumed topic=movie-events partition=0 offset=2 key=8 event={"id":"7d7015af4a9dfbac3b903b036f1be499","type":"movie","timestamp":"2026-12-06T12:43:50.478564818Z","payload":{"movie_id":8,"title":"Test Movie Event","action":"viewed","user_id":5}}
+2026/12/06 12:43:51 published event_id=55a7c6643c261449d7f826573abbd668 topic=user-events partition=0 offset=2
+2026/12/06 12:43:51 consumed topic=user-events partition=0 offset=2 key=5 event={"id":"55a7c6643c261449d7f826573abbd668","type":"user","timestamp":"2026-12-06T12:43:50.977346223Z","payload":{"user_id":5,"username":"testuser","action":"logged_in","timestamp":"2026-12-06T12:43:50.950Z"}}
+2026/12/06 12:43:51 published event_id=480bd4cc2e505c5f48c332c471e58c5c topic=payment-events partition=0 offset=2
+2026/12/06 12:43:51 consumed topic=payment-events partition=0 offset=2 key=5 event={"id":"480bd4cc2e505c5f48c332c471e58c5c","type":"payment","timestamp":"2026-12-06T12:43:51.472665329Z","payload":{"payment_id":5,"user_id":5,"amount":9.99,"status":"completed","timestamp":"2026-12-06T12:43:51.448Z","method_type":"credit_card"}}
+2026/12/06 12:44:53 published event_id=0a28a52b6cbfc2558ea14566be865dfe topic=movie-events partition=0 offset=3
+2026/12/06 12:44:53 consumed topic=movie-events partition=0 offset=3 key=1 event={"id":"0a28a52b6cbfc2558ea14566be865dfe","type":"movie","timestamp":"2026-12-06T12:44:53.470578096Z","payload":{"movie_id":1,"title":"Kubernetes integration check","action":"viewed","user_id":1}}
+2026/12/06 12:44:54 published event_id=ae6dbb05254d8f665fde0ec09b0b982d topic=user-events partition=0 offset=3
+2026/12/06 12:44:54 consumed topic=user-events partition=0 offset=3 key=1 event={"id":"ae6dbb05254d8f665fde0ec09b0b982d","type":"user","timestamp":"2026-12-06T12:44:53.932921095Z","payload":{"user_id":1,"action":"logged_in","timestamp":"2026-12-06T12:44:48.452565Z"}}
+2026/12/06 12:44:54 published event_id=0e2159d5ccd4d7d0fab338d4d365e776 topic=payment-events partition=0 offset=3
+2026/12/06 12:44:54 consumed topic=payment-events partition=0 offset=3 key=1 event={"id":"0e2159d5ccd4d7d0fab338d4d365e776","type":"payment","timestamp":"2026-12-06T12:44:54.432542177Z","payload":{"payment_id":1,"user_id":1,"amount":9.99,"status":"completed","timestamp":"2026-12-06T12:44:48.452565Z"}}

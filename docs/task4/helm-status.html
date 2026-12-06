@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Helm release: cinemaabyss</title><style>body{font-family:system-ui;background:#f4f6fa;color:#162032;margin:24px 32px}h1{font-size:26px;margin:0 0 10px}p{font-size:14px;color:#4b5563}pre{font:14px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin:14px 0}pre.command{background:#eaf0f9;font-size:13px}</style><h1>Helm release: cinemaabyss</h1><p>Captured command output · local Kubernetes / cinemaabyss · 2026-12-06</p><pre class="command">helm status cinemaabyss -n cinemaabyss
+kubectl --context cinemaabyss -n cinemaabyss get pods</pre><pre>NAME: cinemaabyss
+LAST DEPLOYED: Sun Dec  6 16:02:44 2026
+NAMESPACE: cinemaabyss
+STATUS: deployed
+REVISION: 3
+TEST SUITE:     cinemaabyss-api-test
+Last Started:   Sun Dec  6 16:04:29 2026
+Last Completed: Sun Dec  6 16:04:32 2026
+Phase:          Succeeded
+
+NAME                              READY   STATUS      RESTARTS   AGE
+cinemaabyss-api-test              0/1     Completed   0          2m30s
+events-service-5bd46d5bc9-jf46t   1/1     Running     0          4m15s
+kafka-0                           1/1     Running     0          5m53s
+monolith-6788bfc6f4-6b7l2         1/1     Running     0          4m15s
+movies-service-5678d4ccbd-qcjh6   1/1     Running     0          4m15s
+postgres-0                        1/1     Running     0          5m57s
+proxy-service-7dd879977f-7nt8s    1/1     Running     0          4m15s
+proxy-service-7dd879977f-9lzgp    1/1     Running     0          4m12s
+zookeeper-0                       1/1     Running     0          5m28s</pre></html>

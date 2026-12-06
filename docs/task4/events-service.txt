@@ -1,0 +1,7 @@
+2026/12/06 13:02:45 events port=8082 group=cinemaabyss-events-mvp topics=[movie-events user-events payment-events]
+2026/12/06 13:04:35 published event_id=6ca8064d7fd74e0b2e8020a6f4409fd6 topic=movie-events partition=0 offset=4
+2026/12/06 13:04:35 consumed topic=movie-events partition=0 offset=4 key=10 event={"id":"6ca8064d7fd74e0b2e8020a6f4409fd6","type":"movie","timestamp":"2026-12-06T13:04:34.892797252Z","payload":{"movie_id":10,"title":"Test Movie Event","action":"viewed","user_id":6}}
+2026/12/06 13:04:35 published event_id=242124d7bd554bc67f8960792dd52b2f topic=user-events partition=0 offset=4
+2026/12/06 13:04:35 consumed topic=user-events partition=0 offset=4 key=6 event={"id":"242124d7bd554bc67f8960792dd52b2f","type":"user","timestamp":"2026-12-06T13:04:35.392338481Z","payload":{"user_id":6,"username":"testuser","action":"logged_in","timestamp":"2026-12-06T13:04:35.367Z"}}
+2026/12/06 13:04:36 published event_id=49f4af01746dd61d1d8f9bbebacd4980 topic=payment-events partition=0 offset=4
+2026/12/06 13:04:36 consumed topic=payment-events partition=0 offset=4 key=6 event={"id":"49f4af01746dd61d1d8f9bbebacd4980","type":"payment","timestamp":"2026-12-06T13:04:35.932506132Z","payload":{"payment_id":6,"user_id":6,"amount":9.99,"status":"completed","timestamp":"2026-12-06T13:04:35.909Z","method_type":"credit_card"}}

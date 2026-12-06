@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "istio": {"type": "object", "properties": {"enabled": {"type": "boolean"}}},
+    "imagePullSecrets": {
+      "type": "array",
+      "items": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string", "minLength": 1}}}
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "gradualMigration": {"type": "boolean"},
+        "moviesMigrationPercent": {"type": "integer", "minimum": 0, "maximum": 100},
+        "moviesWriteBackend": {"enum": ["monolith", "movies"]},
+        "kafkaBrokers": {"type": "string", "minLength": 1},
+        "kafkaGroupId": {"type": "string", "minLength": 1}
+      }
+    },
+    "proxyService": {"$ref": "#/definitions/service"},
+    "eventsService": {"$ref": "#/definitions/service"},
+    "monolith": {"$ref": "#/definitions/service"},
+    "moviesService": {"$ref": "#/definitions/service"},
+    "database": {
+      "type": "object",
+      "properties": {"password": {"type": "string", "minLength": 1}}
+    },
+    "kafka": {
+      "type": "object",
+      "properties": {
+        "replicas": {"const": 1},
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "partitions", "replicationFactor"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "partitions": {"type": "integer", "minimum": 1},
+              "replicationFactor": {"const": 1}
+            }
+          }
+        }
+      }
+    },
+    "zookeeper": {"type": "object", "properties": {"replicas": {"const": 1}}},
+    "ingress": {
+      "type": "object",
+      "properties": {
+        "host": {"type": "string", "minLength": 1},
+        "tls": {"type": "object", "properties": {"secretName": {"type": "string", "minLength": 1}}}
+      }
+    }
+  },
+  "definitions": {
+    "service": {
+      "type": "object",
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "replicas": {"type": "integer", "minimum": 1},
+        "service": {
+          "type": "object",
+          "properties": {
+            "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+            "targetPort": {"type": "integer", "minimum": 1, "maximum": 65535},
+            "type": {"enum": ["ClusterIP", "NodePort", "LoadBalancer"]}
+          }
+        }
+      }
+    }
+  }
+}

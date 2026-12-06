@@ -1,0 +1,22 @@
+[
+  {
+    "image": "codygody1100/architecture-pro-cinemaabyss/monolith",
+    "anonymous_status": 200,
+    "digest": "sha256:18b019973f6e461f45cfb93faeffd7df435a167c9b274196cfc89c76a3e41258"
+  },
+  {
+    "image": "codygody1100/architecture-pro-cinemaabyss/movies-service",
+    "anonymous_status": 200,
+    "digest": "sha256:5ba98fb35c875ba97b7dd3e04eafb31157de07eb0aab7a332d50ec3f4af8bd2f"
+  },
+  {
+    "image": "codygody1100/architecture-pro-cinemaabyss/proxy-service",
+    "anonymous_status": 200,
+    "digest": "sha256:8af27d0a6050194348dff1300c1abc6e4bb8df5f30fd0bc1fe02fb35a3cec0e3"
+  },
+  {
+    "image": "codygody1100/architecture-pro-cinemaabyss/events-service",
+    "anonymous_status": 200,
+    "digest": "sha256:2539c47a065cadff11cbc2bcb378c8ee32b08b59f182cb8eae9020e45d9521b0"
+  }
+]

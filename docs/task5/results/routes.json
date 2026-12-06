@@ -1,0 +1,102 @@
+[
+  {
+    "name": "monolith.cinemaabyss.svc.cluster.local:8080",
+    "routes": [
+      {
+        "match": {
+          "prefix": "/"
+        },
+        "route": {
+          "cluster": "outbound|8080||monolith.cinemaabyss.svc.cluster.local",
+          "timeout": "10s",
+          "max_grpc_timeout": "10s"
+        },
+        "metadata": {
+          "filter_metadata": {
+            "istio": {
+              "config": "/apis/networking.istio.io/v1/namespaces/cinemaabyss/virtual-service/monolith-no-retries"
+            }
+          }
+        },
+        "decorator": {
+          "operation": "monolith.cinemaabyss.svc.cluster.local:8080/*"
+        }
+      }
+    ]
+  },
+  {
+    "name": "movies-service.cinemaabyss.svc.cluster.local:8081",
+    "routes": [
+      {
+        "match": {
+          "prefix": "/"
+        },
+        "route": {
+          "cluster": "outbound|8081||movies-service.cinemaabyss.svc.cluster.local",
+          "timeout": "10s",
+          "max_grpc_timeout": "10s"
+        },
+        "metadata": {
+          "filter_metadata": {
+            "istio": {
+              "config": "/apis/networking.istio.io/v1/namespaces/cinemaabyss/virtual-service/movies-no-retries"
+            }
+          }
+        },
+        "decorator": {
+          "operation": "movies-service.cinemaabyss.svc.cluster.local:8081/*"
+        }
+      }
+    ]
+  },
+  {
+    "name": "monolith.cinemaabyss.svc.cluster.local:80",
+    "routes": [
+      {
+        "match": {
+          "prefix": "/"
+        },
+        "route": {
+          "cluster": "outbound|8080||monolith.cinemaabyss.svc.cluster.local",
+          "timeout": "10s",
+          "max_grpc_timeout": "10s"
+        },
+        "metadata": {
+          "filter_metadata": {
+            "istio": {
+              "config": "/apis/networking.istio.io/v1/namespaces/cinemaabyss/virtual-service/monolith-no-retries"
+            }
+          }
+        },
+        "decorator": {
+          "operation": "monolith.cinemaabyss.svc.cluster.local:8080/*"
+        }
+      }
+    ]
+  },
+  {
+    "name": "movies-service.cinemaabyss.svc.cluster.local:80",
+    "routes": [
+      {
+        "match": {
+          "prefix": "/"
+        },
+        "route": {
+          "cluster": "outbound|8081||movies-service.cinemaabyss.svc.cluster.local",
+          "timeout": "10s",
+          "max_grpc_timeout": "10s"
+        },
+        "metadata": {
+          "filter_metadata": {
+            "istio": {
+              "config": "/apis/networking.istio.io/v1/namespaces/cinemaabyss/virtual-service/movies-no-retries"
+            }
+          }
+        },
+        "decorator": {
+          "operation": "movies-service.cinemaabyss.svc.cluster.local:8081/*"
+        }
+      }
+    ]
+  }
+]

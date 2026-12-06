@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="CinemaAbyss API Tests" tests="22" time="1.320">
+  <testsuite name="Monolith Service / Health Check" id="f42ef65f-a262-4512-8add-0f0dd3bfc069" timestamp="2026-12-06T12:43:46.859Z" tests="1" failures="0" errors="0" time="0.026">
+    <testcase name="Status code is 200" time="0.026" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get All Users" id="942b5832-e96e-49c4-8ab5-6e605d89fd1e" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Status code is 200" time="0.014" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response is an array" time="0.014" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Create User" id="b88a16ad-610a-4203-b2e4-30b9cf68c524" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Status code is 201" time="0.017" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has id" time="0.017" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get User by ID" id="59cb86ea-eb93-45af-a3e1-76d0761f3c31" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status code is 200" time="0.013" classname="CinemaAbyssApiTests"/>
+    <testcase name="User ID matches" time="0.013" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get All Movies" id="6bc7e3e9-947f-401d-9762-e24cabfb2116" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="Status code is 200" time="0.018" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response is an array" time="0.018" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Create Movie" id="281fe84c-c290-4552-a868-2dc1c3afbb87" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Status code is 201" time="0.015" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has id" time="0.015" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get Movie by ID" id="9328359a-35a7-437a-83c2-7830b5cbe746" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status code is 200" time="0.012" classname="CinemaAbyssApiTests"/>
+    <testcase name="Movie ID matches" time="0.012" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Create Payment" id="e23607bf-097b-4fc6-9343-5730d8e3b495" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status code is 201" time="0.013" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has id" time="0.013" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get Payment by ID" id="272a3c2f-b7a7-4f04-ac01-816def1ba0ec" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status code is 200" time="0.011" classname="CinemaAbyssApiTests"/>
+    <testcase name="Payment ID matches" time="0.011" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Create Subscription" id="ab8a5e0e-3d05-44cf-a478-075ad744f387" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status code is 201" time="0.013" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has id" time="0.013" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Monolith Service / Get Subscription by ID" id="e9da8d3a-983b-465b-b307-8df9ec697172" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status code is 200" time="0.011" classname="CinemaAbyssApiTests"/>
+    <testcase name="Subscription ID matches" time="0.011" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Movies Microservice / Health Check" id="1793c966-0972-4b08-83cb-a9c132a4b07e" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status code is 200" time="0.012" classname="CinemaAbyssApiTests"/>
+    <testcase name="Status is true" time="0.012" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Movies Microservice / Get All Movies" id="06275b7e-d6c0-45ac-add3-b4ffe11e491e" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status code is 200" time="0.013" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response is an array" time="0.013" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Movies Microservice / Create Movie" id="e7e2dd01-3966-4b29-a835-d5794488def1" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Status code is 201" time="0.013" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has id" time="0.013" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Movies Microservice / Get Movie by ID" id="c71a34c4-a978-41e9-b44b-58ef4aeb3f9f" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status code is 200" time="0.012" classname="CinemaAbyssApiTests"/>
+    <testcase name="Movie ID matches" time="0.012" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Events Microservice / Health Check" id="f68d181a-f151-46de-8190-de0782a93c63" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.136">
+    <testcase name="Status code is 200" time="0.136" classname="CinemaAbyssApiTests"/>
+    <testcase name="Status is true" time="0.136" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Events Microservice / Create Movie Event" id="b45dcc96-8fa0-4b19-9d46-8fea414518dc" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.301">
+    <testcase name="Status code is 201" time="0.301" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has status success" time="0.301" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Events Microservice / Create User Event" id="b1f2f2ae-a46c-423d-9f3b-50b38ece19b2" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.306">
+    <testcase name="Status code is 201" time="0.306" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has status success" time="0.306" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Events Microservice / Create Payment Event" id="066ff02f-005a-47a6-a44c-7f28a15f037e" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.313">
+    <testcase name="Status code is 201" time="0.313" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response has status success" time="0.313" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Proxy Service / Health Check" id="efdd86f7-48fa-49b4-a823-a8b546c036ca" timestamp="2026-12-06T12:43:46.859Z" tests="1" failures="0" errors="0" time="0.023">
+    <testcase name="Status code is 200" time="0.023" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Proxy Service / Get All Movies via Proxy" id="0eaea175-275c-4dae-9cd0-f922130a1488" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Status code is 200" time="0.017" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response is an array" time="0.017" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+  <testsuite name="Proxy Service / Get All Users via Proxy" id="d4db5887-893e-40cd-9f2f-d5acbb34f3e8" timestamp="2026-12-06T12:43:46.859Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="Status code is 200" time="0.011" classname="CinemaAbyssApiTests"/>
+    <testcase name="Response is an array" time="0.011" classname="CinemaAbyssApiTests"/>
+  </testsuite>
+</testsuites>

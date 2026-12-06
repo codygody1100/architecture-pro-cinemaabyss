@@ -1,0 +1,154 @@
+npm.cmd : npm warn Unknown user config "email". This will stop working in the next major version of npm.
+строка:5 знак:1
++ npm.cmd --prefix tests/postman run test:kubernetes -- --resolve cinem ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...version of npm.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> cinemaabyss-api-tests@1.0.0 test:kubernetes
+> node run-tests.js --environment kubernetes --resolve cinemaabyss.example.com=127.0.0.1 --ssl-extra-ca-certs ../../tmp/task3/certs/ca.crt
+
+Running tests against kubernetes environment...
+(node:8696) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+CinemaAbyss API Tests
+
+□ Monolith Service
+└ Health Check
+  GET https://cinemaabyss.example.com/health [200 OK, 171B, 26ms]
+  √  Status code is 200
+
+└ Get All Users
+  GET https://cinemaabyss.example.com/api/users [200 OK, 391B, 14ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create User
+  POST https://cinemaabyss.example.com/api/users [201 Created, 226B, 17ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get User by ID
+  GET https://cinemaabyss.example.com/api/users?id=5 [200 OK, 221B, 13ms]
+  √  Status code is 200
+  √  User ID matches
+
+└ Get All Movies
+  GET https://cinemaabyss.example.com/api/movies [200 OK, 1.72kB, 18ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create Movie
+  POST https://cinemaabyss.example.com/api/movies [201 Created, 290B, 15ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Movie by ID
+  GET https://cinemaabyss.example.com/api/movies?id=8 [200 OK, 283B, 12ms]
+  √  Status code is 200
+  √  Movie ID matches
+
+└ Create Payment
+  POST https://cinemaabyss.example.com/api/payments [201 Created, 237B, 13ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Payment by ID
+  GET https://cinemaabyss.example.com/api/payments?id=5 [200 OK, 230B, 11ms]
+  √  Status code is 200
+  √  Payment ID matches
+
+└ Create Subscription
+  POST https://cinemaabyss.example.com/api/subscriptions [201 Created, 280B, 13ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Subscription by ID
+  GET https://cinemaabyss.example.com/api/subscriptions?id=5 [200 OK, 275B, 11ms]
+  √  Status code is 200
+  √  Subscription ID matches
+
+□ Movies Microservice
+└ Health Check
+  GET https://cinemaabyss.example.com/api/movies/health [200 OK, 167B, 12ms]
+  √  Status code is 200
+  √  Status is true
+
+└ Get All Movies
+  GET https://cinemaabyss.example.com/api/movies [200 OK, 1.85kB, 13ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create Movie
+  POST https://cinemaabyss.example.com/api/movies [201 Created, 327B, 13ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Movie by ID
+  GET https://cinemaabyss.example.com/api/movies?id=9 [200 OK, 320B, 12ms]
+  √  Status code is 200
+  √  Movie ID matches
+
+□ Events Microservice
+└ Health Check
+  GET https://cinemaabyss.example.com/api/events/health [200 OK, 167B, 136ms]
+  √  Status code is 200
+  √  Status is true
+
+└ Create Movie Event
+  POST https://cinemaabyss.example.com/api/events/movie [201 Created, 395B, 301ms]
+  √  Status code is 201
+  √  Response has status success
+
+└ Create User Event
+  POST https://cinemaabyss.example.com/api/events/user [201 Created, 418B, 306ms]
+  √  Status code is 201
+  √  Response has status success
+
+└ Create Payment Event
+  POST https://cinemaabyss.example.com/api/events/payment [201 Created, 456B, 313ms]
+  √  Status code is 201
+  √  Response has status success
+
+□ Proxy Service
+└ Health Check
+  GET https://cinemaabyss.example.com/health [200 OK, 171B, 23ms]
+  √  Status code is 200
+
+└ Get All Movies via Proxy
+  GET https://cinemaabyss.example.com/api/movies [200 OK, 2.02kB, 17ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Get All Users via Proxy
+  GET https://cinemaabyss.example.com/api/users [200 OK, 459B, 11ms]
+  √  Status code is 200
+  √  Response is an array
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 42 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 5.5s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 7.69kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 60ms [min: 11ms, max: 313ms, s.d.: 101ms] │
+└──────────────────────────────────────────────────────────────────┘
+Newman run completed!
+Total requests: 22
+Failed requests: 0
+Total assertions: 42
+Failed assertions: 0

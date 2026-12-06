@@ -1,0 +1,106 @@
+[
+  {
+    "name": "events-service-7d7f54645c-jxvgx",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "events-service",
+        "ready": true,
+        "restartCount": 0,
+        "image": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/events-service:sha-66a775fefdee0f3db99696bb5d528174319d0449",
+        "imageID": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/events-service@sha256:2539c47a065cadff11cbc2bcb378c8ee32b08b59f182cb8eae9020e45d9521b0"
+      }
+    ]
+  },
+  {
+    "name": "kafka-0",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "kafka",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/wurstmeister/kafka:2.13-2.7.0",
+        "imageID": "docker.io/wurstmeister/kafka@sha256:4bad02cf8f07d0bf65d5cc73cce7aa75f9a90e32b585f867fce7c3fff229bd6d"
+      }
+    ]
+  },
+  {
+    "name": "monolith-7d8d789988-lxpm6",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "monolith",
+        "ready": true,
+        "restartCount": 0,
+        "image": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/monolith:sha-66a775fefdee0f3db99696bb5d528174319d0449",
+        "imageID": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/monolith@sha256:18b019973f6e461f45cfb93faeffd7df435a167c9b274196cfc89c76a3e41258"
+      }
+    ]
+  },
+  {
+    "name": "movies-service-7549fb47b6-pc5m9",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "movies-service",
+        "ready": true,
+        "restartCount": 0,
+        "image": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/movies-service:sha-66a775fefdee0f3db99696bb5d528174319d0449",
+        "imageID": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/movies-service@sha256:5ba98fb35c875ba97b7dd3e04eafb31157de07eb0aab7a332d50ec3f4af8bd2f"
+      }
+    ]
+  },
+  {
+    "name": "postgres-0",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "postgres",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/library/postgres:14",
+        "imageID": "docker.io/library/postgres@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059"
+      }
+    ]
+  },
+  {
+    "name": "proxy-service-749df64658-xgpb5",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "proxy-service",
+        "ready": true,
+        "restartCount": 0,
+        "image": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/proxy-service:sha-66a775fefdee0f3db99696bb5d528174319d0449",
+        "imageID": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/proxy-service@sha256:8af27d0a6050194348dff1300c1abc6e4bb8df5f30fd0bc1fe02fb35a3cec0e3"
+      }
+    ]
+  },
+  {
+    "name": "proxy-service-749df64658-z5zr7",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "proxy-service",
+        "ready": true,
+        "restartCount": 0,
+        "image": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/proxy-service:sha-66a775fefdee0f3db99696bb5d528174319d0449",
+        "imageID": "ghcr.io/codygody1100/architecture-pro-cinemaabyss/proxy-service@sha256:8af27d0a6050194348dff1300c1abc6e4bb8df5f30fd0bc1fe02fb35a3cec0e3"
+      }
+    ]
+  },
+  {
+    "name": "zookeeper-0",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "zookeeper",
+        "ready": true,
+        "restartCount": 0,
+        "image": "docker.io/wurstmeister/zookeeper:latest",
+        "imageID": "docker.io/wurstmeister/zookeeper@sha256:7a7fd44a72104bfbd24a77844bad5fabc86485b036f988ea927d1780782a6680"
+      }
+    ]
+  }
+]

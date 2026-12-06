@@ -89,6 +89,7 @@ newman/
 # Temporary files
 tmp/
 temp/
+__pycache__/
 *.tmp
 *.bak
 *.swp

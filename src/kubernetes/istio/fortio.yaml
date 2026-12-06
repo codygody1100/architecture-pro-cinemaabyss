@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fortio
+  namespace: cinemaabyss
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fortio
+  template:
+    metadata:
+      labels:
+        app: fortio
+        sidecar.istio.io/inject: "true"
+      annotations:
+        sidecar.istio.io/nativeSidecar: "true"
+        proxy.istio.io/config: |
+          proxyStatsMatcher:
+            inclusionRegexps:
+              - ".*upstream_rq_.*"
+              - ".*upstream_cx_.*"
+              - ".*circuit_breakers.*"
+              - ".*outlier_detection.*"
+    spec:
+      containers:
+        - name: fortio
+          image: fortio/fortio:1.69.4
+          imagePullPolicy: IfNotPresent
+          args: [server, -http-port, "8080", -grpc-port, "8079"]
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /fortio/
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 1000m
+              memory: 256Mi

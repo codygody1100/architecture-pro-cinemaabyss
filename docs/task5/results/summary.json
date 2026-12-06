@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-06T13:31:41.358071+00:00",
+  "context": "cinemaabyss",
+  "namespace": "cinemaabyss",
+  "fortio_pod": "fortio-5ddc79b546-fp7hs",
+  "services": {
+    "monolith": {
+      "thresholds": {
+        "max_connections": 1,
+        "max_pending_requests": 1,
+        "max_requests": 1,
+        "max_retries": 1
+      },
+      "baseline": {
+        "requests": 20,
+        "concurrency": 1,
+        "codes": {
+          "200": 20
+        },
+        "pending_overflow_delta": 0,
+        "active_overflow_delta": 0
+      },
+      "load": {
+        "requests": 500,
+        "concurrency": 50,
+        "codes": {
+          "200": 6,
+          "503": 494
+        },
+        "pending_overflow_delta": 280,
+        "active_overflow_delta": 214
+      },
+      "recovery": {
+        "requests": 20,
+        "concurrency": 1,
+        "codes": {
+          "200": 20
+        },
+        "pending_overflow_delta": 0,
+        "active_overflow_delta": 0
+      }
+    },
+    "movies-service": {
+      "thresholds": {
+        "max_connections": 1,
+        "max_pending_requests": 1,
+        "max_requests": 1,
+        "max_retries": 1
+      },
+      "baseline": {
+        "requests": 20,
+        "concurrency": 1,
+        "codes": {
+          "200": 20
+        },
+        "pending_overflow_delta": 0,
+        "active_overflow_delta": 0
+      },
+      "load": {
+        "requests": 500,
+        "concurrency": 50,
+        "codes": {
+          "200": 10,
+          "503": 490
+        },
+        "pending_overflow_delta": 317,
+        "active_overflow_delta": 173
+      },
+      "recovery": {
+        "requests": 20,
+        "concurrency": 1,
+        "codes": {
+          "200": 20
+        },
+        "pending_overflow_delta": 0,
+        "active_overflow_delta": 0
+      }
+    }
+  }
+}

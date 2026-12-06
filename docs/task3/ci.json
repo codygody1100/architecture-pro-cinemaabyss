@@ -1,0 +1,41 @@
+{
+  "id": 47650475230,
+  "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230",
+  "head_sha": "66a775fefdee0f3db99696bb5d528174319d0449",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-06T12:39:10Z",
+  "updated_at": "2026-12-06T12:42:09Z",
+  "jobs": [
+    {
+      "name": "api-tests / api-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230/job/146085124914"
+    },
+    {
+      "name": "build-and-push (movies-service, src/microservices/movies)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230/job/146085840733"
+    },
+    {
+      "name": "build-and-push (monolith, src/monolith)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230/job/146085840741"
+    },
+    {
+      "name": "build-and-push (events-service, src/microservices/events)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230/job/146085840771"
+    },
+    {
+      "name": "build-and-push (proxy-service, src/microservices/proxy)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230/job/146085840780"
+    }
+  ]
+}

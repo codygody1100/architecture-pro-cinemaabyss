@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-06T13:02:59.254386+00:00",
+  "tls_verified": true,
+  "cases": [
+    {
+      "migration_percent": 0,
+      "backends": {
+        "monolith": 20
+      },
+      "requests": 20
+    },
+    {
+      "migration_percent": 100,
+      "backends": {
+        "movies": 20
+      },
+      "requests": 20
+    }
+  ],
+  "same_movie_data": true,
+  "final_migration_percent": 100,
+  "passed": true
+}

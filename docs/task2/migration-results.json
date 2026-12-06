@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-06T12:07:24.646763+00:00",
+  "cases": [
+    {
+      "gradual": true,
+      "percent": 0,
+      "requests": 200,
+      "backends": {
+        "monolith": 200
+      }
+    },
+    {
+      "gradual": true,
+      "percent": 50,
+      "requests": 200,
+      "backends": {
+        "movies": 100,
+        "monolith": 100
+      }
+    },
+    {
+      "gradual": true,
+      "percent": 100,
+      "requests": 200,
+      "backends": {
+        "movies": 200
+      }
+    },
+    {
+      "gradual": false,
+      "percent": 0,
+      "requests": 200,
+      "backends": {
+        "movies": 200
+      }
+    }
+  ],
+  "same_data": true,
+  "write_owner": "monolith",
+  "read_after_write": "movies",
+  "passed": true
+}

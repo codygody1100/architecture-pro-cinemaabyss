@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Postman / Newman — Kubernetes HTTPS</title><style>body{font-family:system-ui;background:#f4f6fa;color:#162032;margin:24px 32px}h1{font-size:26px;margin:0 0 10px}p{font-size:14px;color:#4b5563}pre{font:14px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin:14px 0}pre.command{background:#eaf0f9;font-size:13px}</style><h1>Postman / Newman — Kubernetes HTTPS</h1><p>Captured command output · local Kubernetes / cinemaabyss · 2026-12-06</p><pre class="command">npm run test:kubernetes -- --resolve cinemaabyss.example.com=127.0.0.1
+  --ssl-extra-ca-certs ../../tmp/task3/certs/ca.crt</pre><pre>┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 22 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 42 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 5.5s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 7.69kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 60ms [min: 11ms, max: 313ms, s.d.: 101ms] │
+└──────────────────────────────────────────────────────────────────┘
+Newman run completed!
+Total requests: 22
+Failed requests: 0
+Total assertions: 42
+Failed assertions: 0</pre></html>

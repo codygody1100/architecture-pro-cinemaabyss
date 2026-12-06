@@ -1,6 +1,10 @@
 const newman = require('newman');
 const fs = require('fs');
 const path = require('path');
+const dns = require('dns');
+const net = require('net');
+const http = require('http');
+const https = require('https');
 const yargs = require('yargs/yargs');
 const { hideBin } = require('yargs/helpers');
 
@@ -41,6 +45,14 @@ const argv = yargs(hideBin(process.argv))
     type: 'number',
     default: 10000
   })
+  .option('ssl-extra-ca-certs', {
+    description: 'PEM CA certificate for a local HTTPS environment',
+    type: 'string'
+  })
+  .option('resolve', {
+    description: 'Resolve one hostname locally, e.g. cinemaabyss.example.com=127.0.0.1',
+    type: 'string'
+  })
   .help()
   .alias('help', 'h')
   .argv;
@@ -77,7 +89,6 @@ const newmanOptions = {
   reporter: {
     htmlextra: {
       export: path.join(reportsDir, `report-${argv.environment}-${new Date().toISOString().replace(/:/g, '-')}.html`),
-      template: 'default',
       showOnlyFails: false,
       noSyntaxHighlighting: false,
       testPaging: true,
@@ -92,8 +103,30 @@ const newmanOptions = {
   },
   bail: argv.bail,
   timeoutRequest: argv.timeout,
+  sslExtraCaCerts: argv.sslExtraCaCerts,
   delayRequest: 100 // Small delay between requests
 };
+
+// An optional per-run DNS mapping avoids changing the machine's hosts file.
+// Host/SNI remain the real domain and TLS certificate verification stays enabled.
+if (argv.resolve) {
+  const [hostname, address, extra] = argv.resolve.split('=');
+  const family = net.isIP(address || '');
+  if (!hostname || !family || extra !== undefined) {
+    console.error('--resolve must be hostname=IP');
+    process.exit(1);
+  }
+  const lookup = (name, options, callback) => {
+    if (typeof options === 'function') { callback = options; options = {}; }
+    if (name !== hostname) { return dns.lookup(name, options, callback); }
+    if (options && options.all) { callback(null, [{ address, family }]); }
+    else { callback(null, address, family); }
+  };
+  newmanOptions.requestAgents = {
+    http: new http.Agent({ lookup }),
+    https: new https.Agent({ lookup })
+  };
+}
 
 // Add folder option if specified
 if (argv.folder) {

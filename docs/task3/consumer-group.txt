@@ -1,0 +1,4 @@
+GROUP                  TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                             HOST            CLIENT-ID
+cinemaabyss-events-mvp user-events     0          4               4               0               cinemaabyss-events-e7c61a84-218b-4221-847e-5bc36663efaa /10.244.0.28    cinemaabyss-events
+cinemaabyss-events-mvp movie-events    0          4               4               0               cinemaabyss-events-e7c61a84-218b-4221-847e-5bc36663efaa /10.244.0.28    cinemaabyss-events
+cinemaabyss-events-mvp payment-events  0          4               4               0               cinemaabyss-events-e7c61a84-218b-4221-847e-5bc36663efaa /10.244.0.28    cinemaabyss-events

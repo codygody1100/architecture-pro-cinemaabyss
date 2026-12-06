@@ -1,0 +1,9 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+events-service-7d7f54645c-jxvgx   1/1     Running   0          2m14s
+kafka-0                           1/1     Running   0          9m32s
+monolith-7d8d789988-lxpm6         1/1     Running   0          2m14s
+movies-service-7549fb47b6-pc5m9   1/1     Running   0          2m14s
+postgres-0                        1/1     Running   0          9m32s
+proxy-service-749df64658-xgpb5    1/1     Running   0          39s
+proxy-service-749df64658-z5zr7    1/1     Running   0          36s
+zookeeper-0                       1/1     Running   0          9m32s
