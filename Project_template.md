@@ -180,217 +180,54 @@ docker compose logs events-service
 
 ## Задание 3
 
-Команда начала переезд в Kubernetes для лучшего масштабирования и повышения надежности. 
-Вам, как архитектору осталось самое сложное:
- - реализовать CI/CD для сборки прокси сервиса
- - реализовать необходимые конфигурационные файлы для переключения трафика.
-
-
 ### CI/CD
 
- В папке .github/worflows доработайте деплой новых сервисов proxy и events в docker-build-push.yml , чтобы api-tests при сборке отрабатывали корректно при отправке коммита в вашу новую ветку.
+Доработаны [.github/workflows/docker-build-push.yml](.github/workflows/docker-build-push.yml) и [api-tests.yml](.github/workflows/api-tests.yml). При push в `cinema` и `main` сначала выполняются Go-тесты с race detector, vet, Postman и интеграционные проверки миграции и Kafka. После успешных тестов собираются и публикуются четыре образа: `monolith`, `movies-service`, `proxy-service`, `events-service`. Отчёты тестов доступны в artifacts сборки.
 
-Нужно доработать 
-```yaml
-on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'src/**'
-      - '.github/workflows/docker-build-push.yml'
-  release:
-    types: [published]
-```
-и добавить необходимые шаги в блок
-```yaml
-jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
+**Результат:** [успешная сборка № 2](https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230), commit `66a775fefdee0f3db99696bb5d528174319d0449`. Все пять job завершились с `success`.
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+Образы опубликованы в `ghcr.io/codygody1100/architecture-pro-cinemaabyss/<service>` с тегами `cinema` и `sha-66a775fefdee0f3db99696bb5d528174319d0449`. Все четыре доступны публично, проверено анонимное получение манифестов. [Digest образов](docs/task3/registry.json) и [результат GitHub Actions](docs/task3/ci.json) сохранены в репозитории. PAT для скачивания не требуется; учётные данные в Git не добавлялись.
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
+![Зелёная сборка и API-тесты GitHub Actions](docs/task3/github-actions.png)
 
-      - name: Log in to the Container registry
-        uses: docker/login-action@v2
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+### Kubernetes
 
-```
-Как только сборка отработает и в github registry появятся ваши образы, можно переходить к блоку настройки Kubernetes
-Успешным результатом данного шага является "зеленая" сборка и "зеленые" тесты
+Созданы Deployment и Service в [proxy-service.yaml](src/kubernetes/proxy-service.yaml) и [events-service.yaml](src/kubernetes/events-service.yaml) — в этом репозитории файл Events называется во множественном числе. Proxy работает в двух репликах, Events — в одной. Добавлены ресурсы, probes и RollingUpdate. В [ConfigMap](src/kubernetes/configmap.yaml) заданы адрес Events, Kafka brokers, consumer group и флаги миграции. В [Ingress](src/kubernetes/ingress.yaml) HTTPS-запросы `/api/events` и `/` проходят через Proxy.
 
+Исправлены пути образов монолита и Movies, liveness монолита, каталог данных ZooKeeper и настройки Kafka для одного брокера. Heap Kafka ограничен 512 MiB при лимите контейнера 1 GiB. Манифесты проверены kubeconform: **22 ресурса валидны**, ошибок нет; workflow проверены actionlint.
 
-### Proxy в Kubernetes
+Развёрнут отдельный локальный Minikube с Kubernetes **1.34.3**. Все **8 pod'ов Ready**, перезапусков контейнеров на момент проверки нет. В кластере закреплены образы успешной сборки по SHA-тегу. Состояние сохранено в [pods.txt](docs/task3/pods.txt) и [pods.json с imageID](docs/task3/pods.json).
 
-#### Шаг 1
-Для деплоя в kubernetes необходимо залогиниться в docker registry Github'а.
-1. Создайте Personal Access Token (PAT) https://github.com/settings/tokens . Создавайте class с правом read:packages
-2. В src/kubernetes/*.yaml (event-service, monolith, movies-service и proxy-service)  отредактируйте путь до ваших образов 
-```bash
- spec:
-      containers:
-      - name: events-service
-        image: ghcr.io/ваш логин/имя репозитория/events-service:latest
-```
-3. Добавьте в секрет src/kubernetes/dockerconfigsecret.yaml в поле
-```bash
- .dockerconfigjson: значение в base64 файла ~/.docker/config.json
-```
+CI публикует образы в GHCR; развёртывание в локальный Kubernetes выполнено отдельно. Пошаговые команды, выпуск TLS-сертификата, port-forward и повторный запуск тестов описаны в [инструкции](docs/task3/README.md).
 
-4. Если в ~/.docker/config.json нет значения для аутентификации
-```json
-{
-        "auths": {
-                "ghcr.io": {
-                       тут пусто
-                }
-        }
-}
-```
-то выполните 
+### Результаты проверки
 
-и добавьте
+Проверено **6 декабря 2026 года** через `https://cinemaabyss.example.com`. Локальный домен направляется на `127.0.0.1` параметрами `--resolve`; TLS проверяется с явно переданным локальным CA. Вход проходит через HTTPS Ingress и Proxy.
 
-```json 
- "auth": "имя пользователя:токен в base64"
-```
+- **Postman: 22 запроса, 42 проверки, 0 ошибок**, включая health-check. [Вывод Newman](docs/task3/postman-output.txt), [JUnit](docs/task3/postman-junit.xml).
+- **GET /api/movies:** `200 OK`, `X-Backend: movies`, список фильмов. [Полный ответ](docs/task3/movies-response.txt).
+- **User / Payment / Movie:** HTTP `201`, события записаны в Kafka и прочитаны consumer. Совпадение ID, partition и offset проверено автоматически. [Логи Events](docs/task3/events-service.txt), [отчёт интеграционного теста](docs/task3/kubernetes.json).
+- **Kafka consumer lag: 0** во всех трёх топиках. [Состояние consumer group](docs/task3/consumer-group.txt).
 
-Чтобы получить значение в base64 можно выполнить команду
-```bash
- echo -n ваш_логин:ваш_токен | base64
-```
+Проверка feature flag на образах последней сборки:
 
-После заполнения config.json, также прогоните содержимое через base64
+| MOVIES_MIGRATION_PERCENT | Запросов | Монолит | Movies |
+| --- | ---: | ---: | ---: |
+| 0 | 200 | 200 | 0 |
+| 50 | 200 | 102 | 98 |
+| 100 | 200 | 0 | 200 |
 
-```bash
-cat .docker/config.json | base64
-```
+Данные фильмов совпадают у обоих backend. Значение 50% вероятностное, поэтому фактическое число запросов может отличаться от 100/100. После изменения ConfigMap выполняется rolling restart Proxy: переменные окружения pod не обновляются автоматически. Итоговая доля миграции восстановлена в **100%**, запись фильмов остаётся у `MOVIES_WRITE_BACKEND=monolith`.
 
-и полученное значение добавляем в
+Повторная проверка выполняется скриптом [check_kubernetes.py](tests/integration/check_kubernetes.py), который требует явно указать kubeconfig, context и CA; исходные feature flags восстанавливаются в `finally`.
 
-```bash
- .dockerconfigjson: значение в base64 файла ~/.docker/config.json
-```
+Скриншоты ниже показывают сохранённый вывод реальных команд curl, kubectl и Newman, открытый в локальных HTML-отчётах для читаемости. Исходные текстовые результаты приложены выше.
 
-#### Шаг 2
+![Ответ HTTPS API со списком фильмов](docs/task3/movies-response.png)
 
-  Доработайте src/kubernetes/event-service.yaml и src/kubernetes/proxy-service.yaml
+![Публикация и обработка событий в Events](docs/task3/events-service.png)
 
-  - Необходимо создать Deployment и Service 
-  - Доработайте ingress.yaml, чтобы можно было с помощью тестов проверить создание событий
-  - Выполните дальшейшие шаги для поднятия кластера:
-
-  1. Создайте namespace:
-  ```bash
-  kubectl apply -f src/kubernetes/namespace.yaml
-  ```
-  2. Создайте секреты и переменные
-  ```bash
-  kubectl apply -f src/kubernetes/configmap.yaml
-  kubectl apply -f src/kubernetes/secret.yaml
-  kubectl apply -f src/kubernetes/dockerconfigsecret.yaml
-  kubectl apply -f src/kubernetes/postgres-init-configmap.yaml
-  ```
-
-  3. Разверните базу данных:
-  ```bash
-  kubectl apply -f src/kubernetes/postgres.yaml
-  ```
-
-  На этом этапе если вызвать команду
-  ```bash
-  kubectl -n cinemaabyss get pod
-  ```
-  Вы увидите
-
-  NAME         READY   STATUS    
-  postgres-0   1/1     Running   
-
-  4. Разверните Kafka:
-  ```bash
-  kubectl apply -f src/kubernetes/kafka/kafka.yaml
-  ```
-
-  Проверьте, теперь должно быть запущено 3 пода, если что-то не так, то посмотрите логи
-  ```bash
-  kubectl -n cinemaabyss logs имя_пода (например - kafka-0)
-  ```
-
-  5. Разверните монолит:
-  ```bash
-  kubectl apply -f src/kubernetes/monolith.yaml
-  ```
-  6. Разверните микросервисы:
-  ```bash
-  kubectl apply -f src/kubernetes/movies-service.yaml
-  kubectl apply -f src/kubernetes/events-service.yaml
-  ```
-  7. Разверните прокси-сервис:
-  ```bash
-  kubectl apply -f src/kubernetes/proxy-service.yaml
-  ```
-
-  После запуска и поднятия подов вывод команды 
-  ```bash
-  kubectl -n cinemaabyss get pod
-  ```
-
-  Будет наподобие такого
-
-  NAME                              READY   STATUS    
-
-  events-service-7587c6dfd5-6whzx   1/1     Running  
-
-  kafka-0                           1/1     Running   
-
-  monolith-8476598495-wmtmw         1/1     Running  
-
-  movies-service-6d5697c584-4qfqs   1/1     Running  
-
-  postgres-0                        1/1     Running  
-
-  proxy-service-577d6c549b-6qfcv    1/1     Running  
-
-  zookeeper-0                       1/1     Running 
-
-  8. Добавим ingress
-
-  - добавьте аддон
-  ```bash
-  minikube addons enable ingress
-  ```
-  ```bash
-  kubectl apply -f src/kubernetes/ingress.yaml
-  ```
-  9. Добавьте в /etc/hosts
-  127.0.0.1 cinemaabyss.example.com
-
-  10. Вызовите
-  ```bash
-  minikube tunnel
-  ```
-  11. Вызовите https://cinemaabyss.example.com/api/movies
-  Вы должны увидеть вывод списка фильмов
-  Можно поэкспериментировать со значением   MOVIES_MIGRATION_PERCENT в src/kubernetes/configmap.yaml и убедится, что вызовы movies уходят полностью в новый сервис
-
-  12. Запустите тесты из папки tests/postman
-  ```bash
-   npm run test:kubernetes
-  ```
-  Часть тестов с health-чек упадет, но создание событий отработает.
-  Откройте логи event-service и сделайте скриншот обработки событий
-
-#### Шаг 3
-Добавьте сюда скриншота вывода при вызове https://cinemaabyss.example.com/api/movies и  скриншот вывода event-service после вызова тестов.
+![Postman: все проверки успешны](docs/task3/postman.png)
 
 
 ## Задание 4
