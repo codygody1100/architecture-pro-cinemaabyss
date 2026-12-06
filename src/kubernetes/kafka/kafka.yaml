@@ -143,6 +143,8 @@ spec:
         env:
         - name: KAFKA_ADVERTISED_LISTENERS
           value: PLAINTEXT://kafka:9092
+        - name: KAFKA_HEAP_OPTS
+          value: "-Xms256m -Xmx512m"
         - name: KAFKA_LISTENERS
           value: PLAINTEXT://0.0.0.0:9092
         - name: KAFKA_PORT
