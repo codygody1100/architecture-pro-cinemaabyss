@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: events-service
+  namespace: cinemaabyss
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: events-service
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: events-service
+    spec:
+      terminationGracePeriodSeconds: 35
+      imagePullSecrets:
+        - name: dockerconfigjson
+      containers:
+        - name: events-service
+          image: ghcr.io/codygody1100/architecture-pro-cinemaabyss/events-service:cinema
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8082
+          env:
+            - name: PORT
+              value: "8082"
+          envFrom:
+            - configMapRef:
+                name: cinemaabyss-config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /api/events/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 10
+          # A Kafka outage removes readiness without causing a restart loop.
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: events-service
+  namespace: cinemaabyss
+spec:
+  type: ClusterIP
+  selector:
+    app: events-service
+  ports:
+    - name: http
+      port: 8082
+      targetPort: http

@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: monolith
-        image:  ghcr.io/db-exp/cinemaabysstest/monolith:latest
+        image: ghcr.io/codygody1100/architecture-pro-cinemaabyss/monolith:cinema
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
@@ -51,7 +51,7 @@ spec:
           periodSeconds: 10
         livenessProbe:
           httpGet:
-            path: /api/users
+            path: /health
             port: 8080
           initialDelaySeconds: 15
           periodSeconds: 20
