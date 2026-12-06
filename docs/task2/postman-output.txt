@@ -1,0 +1,154 @@
+npm.cmd : npm warn Unknown user config "email". This will stop working in the next major version of npm.
+строка:2 знак:1
++ npm.cmd run test:local *> ../../tmp/task2/postman.log; $result = $LAS ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...version of npm.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> cinemaabyss-api-tests@1.0.0 test:local
+> node run-tests.js --environment local
+
+Running tests against local environment...
+(node:41852) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+CinemaAbyss API Tests
+
+□ Monolith Service
+└ Health Check
+  GET http://127.0.0.1:8080/health [200 OK, 124B, 10ms]
+  √  Status code is 200
+
+└ Get All Users
+  GET http://127.0.0.1:8080/api/users [200 OK, 279B, 4ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create User
+  POST http://127.0.0.1:8080/api/users [201 Created, 181B, 6ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get User by ID
+  GET http://127.0.0.1:8080/api/users?id=4 [200 OK, 176B, 3ms]
+  √  Status code is 200
+  √  User ID matches
+
+└ Get All Movies
+  GET http://127.0.0.1:8080/api/movies [200 OK, 1.38kB, 3ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create Movie
+  POST http://127.0.0.1:8080/api/movies [201 Created, 245B, 5ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Movie by ID
+  GET http://127.0.0.1:8080/api/movies?id=6 [200 OK, 240B, 2ms]
+  √  Status code is 200
+  √  Movie ID matches
+
+└ Create Payment
+  POST http://127.0.0.1:8080/api/payments [201 Created, 193B, 4ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Payment by ID
+  GET http://127.0.0.1:8080/api/payments?id=4 [200 OK, 185B, 4ms]
+  √  Status code is 200
+  √  Payment ID matches
+
+└ Create Subscription
+  POST http://127.0.0.1:8080/api/subscriptions [201 Created, 235B, 4ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Subscription by ID
+  GET http://127.0.0.1:8080/api/subscriptions?id=4 [200 OK, 230B, 2ms]
+  √  Status code is 200
+  √  Subscription ID matches
+
+□ Movies Microservice
+└ Health Check
+  GET http://127.0.0.1:8081/api/movies/health [200 OK, 124B, 4ms]
+  √  Status code is 200
+  √  Status is true
+
+└ Get All Movies
+  GET http://127.0.0.1:8081/api/movies [200 OK, 1.51kB, 9ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Create Movie
+  POST http://127.0.0.1:8081/api/movies [201 Created, 282B, 6ms]
+  √  Status code is 201
+  √  Response has id
+
+└ Get Movie by ID
+  GET http://127.0.0.1:8081/api/movies?id=7 [200 OK, 277B, 4ms]
+  √  Status code is 200
+  √  Movie ID matches
+
+□ Events Microservice
+└ Health Check
+  GET http://127.0.0.1:8082/api/events/health [200 OK, 124B, 372ms]
+  √  Status code is 200
+  √  Status is true
+
+└ Create Movie Event
+  POST http://127.0.0.1:8082/api/events/movie [201 Created, 351B, 339ms]
+  √  Status code is 201
+  √  Response has status success
+
+└ Create User Event
+  POST http://127.0.0.1:8082/api/events/user [201 Created, 375B, 283ms]
+  √  Status code is 201
+  √  Response has status success
+
+└ Create Payment Event
+  POST http://127.0.0.1:8082/api/events/payment [201 Created, 413B, 311ms]
+  √  Status code is 201
+  √  Response has status success
+
+□ Proxy Service
+└ Health Check
+  GET http://127.0.0.1:8000/health [200 OK, 147B, 4ms]
+  √  Status code is 200
+
+└ Get All Movies via Proxy
+  GET http://127.0.0.1:8000/api/movies [200 OK, 1.7kB, 4ms]
+  √  Status code is 200
+  √  Response is an array
+
+└ Get All Users via Proxy
+  GET http://127.0.0.1:8000/api/users [200 OK, 368B, 2ms]
+  √  Status code is 200
+  √  Response is an array
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                22 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                22 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                42 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 5.8s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 6.65kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 62ms [min: 2ms, max: 372ms, s.d.: 124ms] │
+└─────────────────────────────────────────────────────────────────┘
+Newman run completed!
+Total requests: 22
+Failed requests: 0
+Total assertions: 42
+Failed assertions: 0

@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-06T12:07:25.869731Z",
+  "responses": [
+    {
+      "status": "success",
+      "partition": 0,
+      "offset": 1,
+      "event": {
+        "id": "a985327cf5c7a1115a8fd7baf6a6eafd",
+        "type": "movie",
+        "timestamp": "2026-12-06T12:07:25.909744268Z",
+        "payload": {
+          "movie_id": 1,
+          "title": "Kafka integration check",
+          "action": "viewed",
+          "user_id": 1
+        }
+      }
+    },
+    {
+      "status": "success",
+      "partition": 0,
+      "offset": 1,
+      "event": {
+        "id": "bedcd40e981cfc9163d8c29421b8deff",
+        "type": "user",
+        "timestamp": "2026-12-06T12:07:26.207490414Z",
+        "payload": {
+          "user_id": 1,
+          "action": "logged_in",
+          "timestamp": "2026-12-06T12:07:25.869731Z"
+        }
+      }
+    },
+    {
+      "status": "success",
+      "partition": 0,
+      "offset": 1,
+      "event": {
+        "id": "db01513795422f6e4dc112fdbd13a048",
+        "type": "payment",
+        "timestamp": "2026-12-06T12:07:26.729288889Z",
+        "payload": {
+          "payment_id": 1,
+          "user_id": 1,
+          "amount": 9.99,
+          "status": "completed",
+          "timestamp": "2026-12-06T12:07:25.869731Z"
+        }
+      }
+    }
+  ],
+  "consumer_logs": [
+    "cinemaabyss-events-service  | 2026/12/06 12:07:26 consumed topic=movie-events partition=0 offset=1 key=1 event={\"id\":\"a985327cf5c7a1115a8fd7baf6a6eafd\",\"type\":\"movie\",\"timestamp\":\"2026-12-06T12:07:25.909744268Z\",\"payload\":{\"movie_id\":1,\"title\":\"Kafka integration check\",\"action\":\"viewed\",\"user_id\":1}}",
+    "cinemaabyss-events-service  | 2026/12/06 12:07:26 consumed topic=user-events partition=0 offset=1 key=1 event={\"id\":\"bedcd40e981cfc9163d8c29421b8deff\",\"type\":\"user\",\"timestamp\":\"2026-12-06T12:07:26.207490414Z\",\"payload\":{\"user_id\":1,\"action\":\"logged_in\",\"timestamp\":\"2026-12-06T12:07:25.869731Z\"}}",
+    "cinemaabyss-events-service  | 2026/12/06 12:07:27 consumed topic=payment-events partition=0 offset=1 key=1 event={\"id\":\"db01513795422f6e4dc112fdbd13a048\",\"type\":\"payment\",\"timestamp\":\"2026-12-06T12:07:26.729288889Z\",\"payload\":{\"payment_id\":1,\"user_id\":1,\"amount\":9.99,\"status\":\"completed\",\"timestamp\":\"2026-12-06T12:07:25.869731Z\"}}"
+  ],
+  "passed": true
+}
