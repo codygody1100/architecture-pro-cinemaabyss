@@ -169,14 +169,8 @@ docker compose logs events-service
 
 **Исходная Postman-коллекция прошла полностью: 22 запроса, 42 assertions, 0 ошибок, 0 пропусков**, включая Events. В зависимости тестового раннера добавлен совместимый `newman-reporter-htmlextra`, который уже был указан в настройках, но отсутствовал в package.json. Удалена ссылка на несуществующий пользовательский HTML-шаблон `default`.
 
-- [Скриншот результатов Newman/Postman](docs/task2/postman-tests.png), [HTML-отчёт](docs/task2/postman-report.html), [JUnit XML](docs/task2/postman-junit.xml), [вывод тестов](docs/task2/postman-output.txt).
-- [Скриншот состояния топиков Kafka UI](docs/task2/kafka-topics.png): по два сообщения в `movie-events`, `user-events`, `payment-events` на момент снимка.
+- [HTML-отчёт Newman/Postman](docs/task2/postman-report.html), [JUnit XML](docs/task2/postman-junit.xml), [вывод тестов](docs/task2/postman-output.txt).
 - [Проверка API → Kafka → consumer](docs/task2/events-results.json): три дополнительных события отправлены через Gateway; их ID, топики, партиции и offsets сопоставлены с реальными строками `consumed` в логах Events. [Сценарий проверки](tests/integration/check_events.py).
-
-![Postman/Newman: 42 успешные проверки](docs/task2/postman-tests.png)
-
-![Kafka UI: топики и сообщения](docs/task2/kafka-topics.png)
-
 
 ## Задание 3
 
@@ -187,8 +181,6 @@ docker compose logs events-service
 **Результат:** [успешная сборка № 2](https://github.com/codygody1100/architecture-pro-cinemaabyss/actions/runs/47650475230), commit `66a775fefdee0f3db99696bb5d528174319d0449`. Все пять job завершились с `success`.
 
 Образы опубликованы в `ghcr.io/codygody1100/architecture-pro-cinemaabyss/<service>` с тегами `cinema` и `sha-66a775fefdee0f3db99696bb5d528174319d0449`. Все четыре доступны публично, проверено анонимное получение манифестов. [Digest образов](docs/task3/registry.json) и [результат GitHub Actions](docs/task3/ci.json) сохранены в репозитории. PAT для скачивания не требуется; учётные данные в Git не добавлялись.
-
-![Зелёная сборка и API-тесты GitHub Actions](docs/task3/github-actions.png)
 
 ### Kubernetes
 
@@ -220,15 +212,6 @@ CI публикует образы в GHCR; развёртывание в лок
 Данные фильмов совпадают у обоих backend. Значение 50% вероятностное, поэтому фактическое число запросов может отличаться от 100/100. После изменения ConfigMap выполняется rolling restart Proxy: переменные окружения pod не обновляются автоматически. Итоговая доля миграции восстановлена в **100%**, запись фильмов остаётся у `MOVIES_WRITE_BACKEND=monolith`.
 
 Повторная проверка выполняется скриптом [check_kubernetes.py](tests/integration/check_kubernetes.py), который требует явно указать kubeconfig, context и CA; исходные feature flags восстанавливаются в `finally`.
-
-Скриншоты ниже показывают сохранённый вывод реальных команд curl, kubectl и Newman, открытый в локальных HTML-отчётах для читаемости. Исходные текстовые результаты приложены выше.
-
-![Ответ HTTPS API со списком фильмов](docs/task3/movies-response.png)
-
-![Публикация и обработка событий в Events](docs/task3/events-service.png)
-
-![Postman: все проверки успешны](docs/task3/postman.png)
-
 
 ## Задание 4
 Для простоты дальнейшего обновления и развертывания вам как архитектуру необходимо так же реализовать helm-чарты для прокси-сервиса и проверить работу 
