@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: movies-service
-  namespace: {{ .Values.global.namespace }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: movies-service
     app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}
@@ -20,9 +20,14 @@ spec:
       maxUnavailable: 0
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
         app: movies-service
     spec:
+      initContainers:
+        {{- include "cinemaabyss.waitForDatabase" . | nindent 8 }}
       containers:
       - name: movies-service
         image: {{ .Values.moviesService.image.repository }}:{{ .Values.moviesService.image.tag }}
@@ -54,14 +59,16 @@ spec:
           initialDelaySeconds: 15
           periodSeconds: 20
       restartPolicy: Always
+      {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerconfigjson
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: movies-service
-  namespace: {{ .Values.global.namespace }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: movies-service
     app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}

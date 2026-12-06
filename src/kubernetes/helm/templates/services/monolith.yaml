@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: monolith
-  namespace: {{ .Values.global.namespace }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: monolith
     app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}
@@ -20,9 +20,14 @@ spec:
       maxUnavailable: 0
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       labels:
         app: monolith
     spec:
+      initContainers:
+        {{- include "cinemaabyss.waitForDatabase" . | nindent 8 }}
       containers:
       - name: monolith
         image: {{ .Values.monolith.image.repository }}:{{ .Values.monolith.image.tag }}
@@ -49,19 +54,21 @@ spec:
           periodSeconds: 10
         livenessProbe:
           httpGet:
-            path: /api/users
+            path: /health
             port: {{ .Values.monolith.service.targetPort }}
           initialDelaySeconds: 15
           periodSeconds: 20
       restartPolicy: Always
+      {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerconfigjson
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: monolith
-  namespace: {{ .Values.global.namespace }}
+  namespace: {{ .Release.Namespace }}
   labels:
     app: monolith
     app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}

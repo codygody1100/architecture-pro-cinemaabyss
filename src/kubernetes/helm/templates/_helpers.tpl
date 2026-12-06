@@ -50,20 +50,26 @@ app.kubernetes.io/name: {{ include "cinemaabyss.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
-{{/*
-Create the name of the service account to use
-*/}}
-{{- define "cinemaabyss.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "cinemaabyss.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
-{{- end }}
-{{- end }}
-
-{{/*
-Return the namespace
-*/}}
-{{- define "cinemaabyss.namespace" -}}
-{{- default .Values.global.namespace .Release.Namespace }}
+{{/* Wait for TCP PostgreSQL readiness before applications call db.Ping(). */}}
+{{- define "cinemaabyss.waitForDatabase" -}}
+- name: wait-for-database
+  image: "{{ .Values.database.image.repository }}:{{ .Values.database.image.tag }}"
+  imagePullPolicy: {{ .Values.database.image.pullPolicy }}
+  command: ["sh", "-ec", "until pg_isready; do sleep 2; done"]
+  env:
+    - name: PGHOST
+      value: {{ .Values.database.host | quote }}
+    - name: PGPORT
+      value: {{ .Values.database.port | quote }}
+    - name: PGUSER
+      value: {{ .Values.database.user | quote }}
+    - name: PGDATABASE
+      value: {{ .Values.database.name | quote }}
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
 {{- end }}

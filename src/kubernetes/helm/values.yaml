@@ -1,18 +1,12 @@
-# Global settings
-global:
-  namespace: cinemaabyss
-  domain: cinemaabyss.example.com
-
 # Image pull secrets
-imagePullSecrets:
-  dockerconfigjson: ewoJImF1dGhzIjogewoJCSJnaGNyLmlvIjogewoJCQkiYXV0aCI6
+imagePullSecrets: [] # Public images; optionally use [{name: registry-secret}].
 # Database configuration
 database:
   host: postgres
   port: 5432
   name: cinemaabyss
   user: postgres
-  password: cG9zdGdyZXNfcGFzc3dvcmQ=
+  password: postgres_password # Local training database; override for another environment.
   image:
     repository: postgres
     tag: 14
@@ -33,9 +27,9 @@ database:
 monolith:
   enabled: true
   image:
-    repository: ghcr.io/db-exp/cinemaabysstest/monolith
-    tag: latest
-    pullPolicy: Always
+    repository: ghcr.io/codygody1100/architecture-pro-cinemaabyss/monolith
+    tag: sha-66a775fefdee0f3db99696bb5d528174319d0449
+    pullPolicy: IfNotPresent
   replicas: 1
   resources:
     limits:
@@ -53,17 +47,17 @@ monolith:
 proxyService:
   enabled: true
   image:
-    repository: ghcr.io/db-exp/cinemaabysstest/proxy-service
-    tag: latest
-    pullPolicy: Always
-  replicas: 1
+    repository: ghcr.io/codygody1100/architecture-pro-cinemaabyss/proxy-service
+    tag: sha-66a775fefdee0f3db99696bb5d528174319d0449
+    pullPolicy: IfNotPresent
+  replicas: 2
   resources:
     limits:
-      cpu: 300m
-      memory: 256Mi
+      cpu: 500m
+      memory: 128Mi
     requests:
       cpu: 100m
-      memory: 128Mi
+      memory: 64Mi
   service:
     port: 80
     targetPort: 8000
@@ -73,9 +67,9 @@ proxyService:
 moviesService:
   enabled: true
   image:
-    repository: ghcr.io/db-exp/cinemaabysstest/movies-service
-    tag: latest
-    pullPolicy: Always
+    repository: ghcr.io/codygody1100/architecture-pro-cinemaabyss/movies-service
+    tag: sha-66a775fefdee0f3db99696bb5d528174319d0449
+    pullPolicy: IfNotPresent
   replicas: 1
   resources:
     limits:
@@ -93,9 +87,9 @@ moviesService:
 eventsService:
   enabled: true
   image:
-    repository: ghcr.io/db-exp/cinemaabysstest/events-service
-    tag: latest
-    pullPolicy: Always
+    repository: ghcr.io/codygody1100/architecture-pro-cinemaabyss/events-service
+    tag: sha-66a775fefdee0f3db99696bb5d528174319d0449
+    pullPolicy: IfNotPresent
   replicas: 1
   resources:
     limits:
@@ -112,6 +106,7 @@ eventsService:
 # Kafka configuration
 kafka:
   enabled: true
+  heapOpts: "-Xms256m -Xmx512m"
   image:
     repository: wurstmeister/kafka
     tag: 2.13-2.7.0
@@ -159,27 +154,26 @@ zookeeper:
     size: 1Gi
     accessMode: ReadWriteOnce
 
-# Ingress configuration
+# Ingress routes all API paths through Proxy.
 ingress:
   enabled: true
   className: nginx
+  host: cinemaabyss.example.com
   annotations:
-    kubernetes.io/ingress.class: nginx
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
-  hosts:
-    - host: cinemaabyss.example.com
-      paths:
-        - path: /
-          pathType: Prefix
-          service: proxy-service
-          port: 80
-        - path: /api/events
-          pathType: Prefix
-          service: events-service
-          port: 8082
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  tls:
+    enabled: true
+    # Create this secret before installation; it is not managed by Helm.
+    secretName: cinemaabyss-tls
 
 # Application configuration
 config:
-  # Strangler Fig configuration
-  gradualMigration: "true"
-  moviesMigrationPercent: "100"
+  gradualMigration: true
+  moviesMigrationPercent: 100
+  moviesWriteBackend: monolith
+  kafkaBrokers: kafka:9092
+  kafkaGroupId: cinemaabyss-events-mvp
+
+tests:
+  enabled: true
+  image: busybox:1.37.0

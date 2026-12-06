@@ -1,3 +1,2 @@
-# This file is intentionally left empty
-# The namespace "cinemaabyss" already exists and should be used as-is
-# Use the --namespace flag when installing the chart: helm install cinemaabyss .\src\kubernetes\helm --namespace cinemaabyss --create-namespace
+# Namespace is selected by .Release.Namespace and created by --create-namespace.
+# It is not a chart resource: helm uninstall must not delete the namespace and PVCs.

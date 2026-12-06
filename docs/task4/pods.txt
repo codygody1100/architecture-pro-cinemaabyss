@@ -1,0 +1,10 @@
+NAME                              READY   STATUS      RESTARTS   AGE
+cinemaabyss-api-test              0/1     Completed   0          2m30s
+events-service-5bd46d5bc9-jf46t   1/1     Running     0          4m15s
+kafka-0                           1/1     Running     0          5m53s
+monolith-6788bfc6f4-6b7l2         1/1     Running     0          4m15s
+movies-service-5678d4ccbd-qcjh6   1/1     Running     0          4m15s
+postgres-0                        1/1     Running     0          5m57s
+proxy-service-7dd879977f-7nt8s    1/1     Running     0          4m15s
+proxy-service-7dd879977f-9lzgp    1/1     Running     0          4m12s
+zookeeper-0                       1/1     Running     0          5m28s

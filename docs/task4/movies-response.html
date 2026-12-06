@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Helm: GET /api/movies over HTTPS</title><style>body{font-family:system-ui;background:#f4f6fa;color:#162032;margin:24px 32px}h1{font-size:26px;margin:0 0 10px}p{font-size:14px;color:#4b5563}pre{font:14px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin:14px 0}pre.command{background:#eaf0f9;font-size:13px}</style><h1>Helm: GET /api/movies over HTTPS</h1><p>Captured command output · local Kubernetes / cinemaabyss · 2026-12-06</p><pre class="command">curl.exe --ssl-revoke-best-effort --cacert tmp/task3/certs/ca.crt
+  --resolve cinemaabyss.example.com:443:127.0.0.1 -i https://cinemaabyss.example.com/api/movies</pre><pre>HTTP/1.1 200 OK
+Date: Sun, 06 Dec 2026 13:07:01 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Backend: movies
+
+[
+  {&quot;id&quot;: 1, &quot;title&quot;: &quot;The Shawshank Redemption&quot;, &quot;description&quot;: &quot;Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.&quot;, &quot;genres&quot;: [&quot;Drama&quot;], &quot;rating&quot;: 9.3},
+  {&quot;id&quot;: 2, &quot;title&quot;: &quot;The Godfather&quot;, &quot;description&quot;: &quot;The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.&quot;, &quot;genres&quot;: [&quot;Crime&quot;, &quot;Drama&quot;], &quot;rating&quot;: 9.2},
+  {&quot;id&quot;: 3, &quot;title&quot;: &quot;The Dark Knight&quot;, &quot;description&quot;: &quot;When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.&quot;, &quot;genres&quot;: [&quot;Action&quot;, &quot;Crime&quot;, &quot;Drama&quot;], &quot;rating&quot;: 9},
+  {&quot;id&quot;: 4, &quot;title&quot;: &quot;Pulp Fiction&quot;, &quot;description&quot;: &quot;The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.&quot;, &quot;genres&quot;: [&quot;Crime&quot;, &quot;Drama&quot;], &quot;rating&quot;: 8.9},
+  {&quot;id&quot;: 5, &quot;title&quot;: &quot;Forrest Gump&quot;, &quot;description&quot;: &quot;The presidencies of Kennedy and Johnson, the Vietnam War, the Watergate scandal and other historical events unfold from the perspective of an Alabama man with an IQ of 75, whose only desire is to be reunited with his childhood sweetheart.&quot;, &quot;genres&quot;: [&quot;Drama&quot;, &quot;Romance&quot;], &quot;rating&quot;: 8.8},
+  {&quot;id&quot;: 6, &quot;title&quot;: &quot;Test Movie 767&quot;, &quot;description&quot;: &quot;A test movie created by automated tests&quot;, &quot;genres&quot;: [&quot;Action&quot;, &quot;Drama&quot;], &quot;rating&quot;: 4.5},
+  {&quot;id&quot;: 7, &quot;title&quot;: &quot;Microservice Test Movie 541&quot;, &quot;description&quot;: &quot;A test movie created by automated tests for the microservice&quot;, &quot;genres&quot;: [&quot;Sci-Fi&quot;, &quot;Thriller&quot;], &quot;rating&quot;: 4.8},
+  {&quot;id&quot;: 8, &quot;title&quot;: &quot;Test Movie 346&quot;, &quot;description&quot;: &quot;A test movie created by automated tests&quot;, &quot;genres&quot;: [&quot;Action&quot;, &quot;Drama&quot;], &quot;rating&quot;: 4.5},
+  {&quot;id&quot;: 9, &quot;title&quot;: &quot;Microservice Test Movie 742&quot;, &quot;description&quot;: &quot;A test movie created by automated tests for the microservice&quot;, &quot;genres&quot;: [&quot;Sci-Fi&quot;, &quot;Thriller&quot;], &quot;rating&quot;: 4.8},
+  {&quot;id&quot;: 10, &quot;title&quot;: &quot;Test Movie 963&quot;, &quot;description&quot;: &quot;A test movie created by automated tests&quot;, &quot;genres&quot;: [&quot;Action&quot;, &quot;Drama&quot;], &quot;rating&quot;: 4.5},
+  {&quot;id&quot;: 11, &quot;title&quot;: &quot;Microservice Test Movie 520&quot;, &quot;description&quot;: &quot;A test movie created by automated tests for the microservice&quot;, &quot;genres&quot;: [&quot;Sci-Fi&quot;, &quot;Thriller&quot;], &quot;rating&quot;: 4.8}
+]</pre></html>

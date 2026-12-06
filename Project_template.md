@@ -214,78 +214,39 @@ CI публикует образы в GHCR; развёртывание в лок
 Повторная проверка выполняется скриптом [check_kubernetes.py](tests/integration/check_kubernetes.py), который требует явно указать kubeconfig, context и CA; исходные feature flags восстанавливаются в `finally`.
 
 ## Задание 4
-Для простоты дальнейшего обновления и развертывания вам как архитектуру необходимо так же реализовать helm-чарты для прокси-сервиса и проверить работу 
 
-Для этого:
-1. Перейдите в директорию helm и отредактируйте файл values.yaml
+Реализован [Helm-чарт CinemaAbyss](src/kubernetes/helm), версия **0.2.0**. Он устанавливает Proxy, Events, Movies, монолит, PostgreSQL, Kafka и ZooKeeper. [Инструкция установки и обновления](src/kubernetes/helm/README.md) содержит требования к ingress, TLS, хранилищу и команды для ревьюера.
 
-```yaml
-# Proxy service configuration
-proxyService:
-  enabled: true
-  image:
-    repository: ghcr.io/db-exp/cinemaabysstest/proxy-service
-    tag: latest
-    pullPolicy: Always
-  replicas: 1
-  resources:
-    limits:
-      cpu: 300m
-      memory: 256Mi
-    requests:
-      cpu: 100m
-      memory: 128Mi
-  service:
-    port: 80
-    targetPort: 8000
-    type: ClusterIP
-```
+### Изменения
 
-- Вместо ghcr.io/db-exp/cinemaabysstest/proxy-service напишите свой путь до образа для всех сервисов
-- для imagePullSecret проставьте свое значение (скопируйте из конфигурации kubernetes)
-  ```yaml
-  imagePullSecrets:
-      dockerconfigjson: ewoJImF1dGhzIjogewoJCSJnaGNyLmlvIjogewoJCQkiYXV0aCI6ICJaR0l0Wlhod09tZG9jRjl2UTJocVZIa3dhMWhKVDIxWmFVZHJOV2hRUW10aFVXbFZSbTVaTjJRMFNYUjRZMWM9IgoJCX0KCX0sCgkiY3JlZHNTdG9yZSI6ICJkZXNrdG9wIiwKCSJjdXJyZW50Q29udGV4dCI6ICJkZXNrdG9wLWxpbnV4IiwKCSJwbHVnaW5zIjogewoJCSIteC1jbGktaGludHMiOiB7CgkJCSJlbmFibGVkIjogInRydWUiCgkJfQoJfSwKCSJmZWF0dXJlcyI6IHsKCQkiaG9va3MiOiAidHJ1ZSIKCX0KfQ==
-  ```
+- Заполнены Deployment и Service для Proxy и Events: образы, порты, окружение, ресурсы, probes и RollingUpdate задаются через values. Proxy по умолчанию имеет две реплики.
+- Все приложения используют публичные образы собственного GHCR, закреплённые SHA-тегом успешной сборки задания 3. `imagePullSecrets` — список существующих секретов, по умолчанию пустой.
+- Исправлен адрес Movies; добавлены адрес Events, Kafka brokers, consumer group и владелец записи фильмов. Все ресурсы используют namespace релиза, а HTTPS Ingress направляет запросы через Proxy.
+- Checksum-аннотации ConfigMap и Secret обеспечивают автоматический rollout при `helm upgrade`. InitContainer ожидает PostgreSQL перед запуском монолита и Movies.
+- Перенесены настройки Kafka для одного брокера и правильный путь данных ZooKeeper. Поддержаны PVC и emptyDir; PVC сохраняются при удалении релиза.
+- Добавлены валидация values и `helm test`, проверяющий API через Proxy.
 
-2. В папке ./templates/services заполните шаблоны для proxy-service.yaml и events-service.yaml (опирайтесь на свою kubernetes конфигурацию - смысл helm'а сделать шаблоны для быстрого обновления и установки)
+### Установка и проверка
 
-```yaml
-template:
-    metadata:
-      labels:
-        app: proxy-service
-    spec:
-      containers:
-       Тут ваша конфигурация
-```
-
-3. Проверьте установку
-Сначала удалим установку руками
+После подготовки ingress controller и TLS Secret по инструкции чарта:
 
 ```bash
-kubectl delete all --all -n cinemaabyss
-kubectl delete  namespace cinemaabyss
-```
-Запустите 
-```bash
-helm install cinemaabyss .\src\kubernetes\helm --namespace cinemaabyss --create-namespace
-```
-Если в процессе будет ошибка
-```code
-[2025-04-08 21:43:38,780] ERROR Fatal error during KafkaServer startup. Prepare to shutdown (kafka.server.KafkaServer)
-kafka.common.InconsistentClusterIdException: The Cluster ID OkOjGPrdRimp8nkFohYkCw doesn't match stored clusterId Some(sbkcoiSiQV2h_mQpwy05zQ) in meta.properties. The broker is trying to join the wrong cluster. Configured zookeeper.connect may be wrong.
+helm lint ./src/kubernetes/helm --strict
+helm install cinemaabyss ./src/kubernetes/helm --namespace cinemaabyss --create-namespace --wait --timeout 5m
+helm test cinemaabyss --namespace cinemaabyss --logs --timeout 2m
 ```
 
-Проверьте развертывание:
+Чистая установка проверена в отдельном namespace: все восемь pod'ов готовы, `helm test` успешен. Основной стенд задания 3 передан под управление Helm с `--take-ownership`: PVC и существующие данные сохранены. Он уже установлен, для дальнейших изменений используется `helm upgrade`.
+
+**Результаты:** Helm **3.19.0**, Kubernetes **1.34.3**, релиз `cinemaabyss` **deployed**, revision **3**. `helm lint` и проверки схем прошли. Полная Postman-коллекция через HTTPS: **22 запроса, 42 проверки, 0 ошибок**. Запрос `https://cinemaabyss.example.com/api/movies` возвращает **200 OK**, **X-Backend: movies** и список фильмов. События обработаны consumer, lag по всем трём топикам равен нулю.
+
+Проверено обновление feature flag через Helm: при 0% все 20 запросов ушли в монолит, при 100% все 20 — в Movies; данные совпали. Отдельный перезапуск pod'ов не потребовался. Итоговая доля миграции — **100%**.
+
 ```bash
-kubectl get pods -n cinemaabyss
-minikube tunnel
+helm upgrade cinemaabyss ./src/kubernetes/helm -n cinemaabyss --reuse-values --set config.moviesMigrationPercent=100 --wait --timeout 5m
 ```
 
-Потом вызовите 
-https://cinemaabyss.example.com/api/movies
-и приложите скриншот развертывания helm и вывода https://cinemaabyss.example.com/api/movies
+Фактические результаты сохранены в [отчёте проверки](docs/task4/README.md), включая [историю релиза](docs/task4/history.json), [HTTPS-ответ](docs/task4/movies-response.txt), [результат обновления](docs/task4/upgrade-results.json) и [вывод Postman](docs/task4/postman-output.txt).
 
 
 # Задание 5

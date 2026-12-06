@@ -1,0 +1,5 @@
+NAME: cinemaabyss-check
+LAST DEPLOYED: Sun Dec  6 15:59:25 2026
+NAMESPACE: cinemaabyss-helm-check
+STATUS: deployed
+REVISION: 1

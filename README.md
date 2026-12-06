@@ -60,7 +60,7 @@
 ### Helm Charts
 Charts Helm для упрощения развертывания и управления:
 
-Расположены в src/kubernetes/helm/cinemaabyss/.
+Расположены в [src/kubernetes/helm](src/kubernetes/helm/README.md). В README чарта описаны установка, TLS, обновление и проверка через `helm test`.
 
 ### Kafka
 Расположено в src/kubernetes/kafka/.
@@ -119,8 +119,8 @@ GitHub Actions для непрерывной интеграции и разве�
 
 #### Требования
 
-- Kubernetes cluster (v1.19+)
-- Helm (v3.2.0+)
+- Kubernetes cluster (v1.25+ для Helm-чарта)
+- Helm 3 (проверено на v3.19.0)
 - kubectl
 
 #### Развертывание

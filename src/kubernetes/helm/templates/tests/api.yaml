@@ -1,0 +1,37 @@
+{{- if and .Values.tests.enabled .Values.proxyService.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-api-test
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cinemaabyss.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  restartPolicy: Never
+  {{- with .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: api
+      image: {{ .Values.tests.image | quote }}
+      command: ["sh", "-ec"]
+      args:
+        - |
+          wget -qO- -T 10 http://proxy-service:{{ .Values.proxyService.service.port }}/health
+          wget -qO- -T 10 http://proxy-service:{{ .Values.proxyService.service.port }}/api/movies
+          {{- if .Values.eventsService.enabled }}
+          wget -qO- -T 15 http://proxy-service:{{ .Values.proxyService.service.port }}/api/events/health
+          {{- end }}
+          echo "Gateway, Movies and enabled Events API checks passed"
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+{{- end }}

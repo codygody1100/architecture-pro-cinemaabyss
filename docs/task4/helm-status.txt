@@ -1,0 +1,9 @@
+NAME: cinemaabyss
+LAST DEPLOYED: Sun Dec  6 16:02:44 2026
+NAMESPACE: cinemaabyss
+STATUS: deployed
+REVISION: 3
+TEST SUITE:     cinemaabyss-api-test
+Last Started:   Sun Dec  6 16:04:29 2026
+Last Completed: Sun Dec  6 16:04:32 2026
+Phase:          Succeeded
